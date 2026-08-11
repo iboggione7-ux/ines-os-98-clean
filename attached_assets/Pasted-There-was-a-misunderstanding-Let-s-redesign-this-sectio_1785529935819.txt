@@ -1,0 +1,106 @@
+There was a misunderstanding. Let’s redesign this section.
+
+Fashion → Editorials
+
+Please remove the current folders:
+
+* Fashion editorials
+* Styling
+* Fashion photography
+* Lookbooks
+
+They are not what I wanted.
+
+Instead, create one single folder only.
+
+Folder name
+
+Spanish: Detrás de las Costuras
+
+English: Behind the Seams
+
+⸻
+
+When this folder is opened, display a Windows 98 style personal photo archive.
+
+Instead of subfolders, show 10 photo thumbnails.
+
+The gallery should include placeholder photos representing:
+
+* Editorial shoots
+* Backstage moments
+* Garment details
+* Fashion projects
+* Creative process
+* Mixed memories from different projects
+
+It should feel like someone is browsing the personal photo archive of my computer, not another portfolio page.
+
+I’ll replace every placeholder with the final photographs later.
+
+⸻
+
+Intro text
+
+Spanish
+
+Momentos que normalmente quedan detrás del resultado final.
+
+English
+
+Moments that usually stay behind the final result.
+
+Place this sentence above the gallery as a small, elegant note introducing the archive.
+
+⸻
+
+Gallery behavior
+
+Please make the gallery feel like the classic Windows 98 “My Pictures” experience.
+
+* Each image should appear as a small thumbnail with a subtle Windows 98 border.
+* Every thumbnail should have a small filename underneath (for now use placeholders like “Foto 01”, “Foto 02” / “Photo 01”, etc., depending on the selected language).
+* Double-clicking a thumbnail should open it in a classic Windows 98 image viewer.
+* The image viewer should include the classic title bar and window frame, matching the rest of the portfolio.
+* The viewer should have Previous and Next buttons (or arrows) to navigate through the gallery without closing the window.
+* Closing the viewer should return to the thumbnail gallery.
+
+The experience should feel nostalgic, lightweight and authentic.
+
+⸻
+
+Translation
+
+When Spanish is selected:
+
+* Detrás de las Costuras
+* Intro text
+* Filenames
+* Buttons
+* Window title
+* Every label
+
+must appear only in Spanish.
+
+When English is selected:
+
+* Behind the Seams
+* English intro
+* English filenames
+* English interface
+
+Everything should switch correctly.
+
+There should never be Spanish and English visible at the same time.
+
+⸻
+
+Important
+
+The folder must actually work.
+
+Right now, clicking it doesn’t open anything.
+
+Please make sure the folder opens correctly and displays the gallery.
+
+Keep exactly the same Windows 98 aesthetic used throughout the portfolio.

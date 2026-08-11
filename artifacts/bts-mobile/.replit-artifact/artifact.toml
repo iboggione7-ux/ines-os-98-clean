@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/bts-mobile/"
+title = "INÉS BTS Editor"
+description = "A mobile companion app for Inés Ortiz Sánchez. Lets her view the Behind the Seams documentary photo gallery and edit Spanish and English captions directly from her phone or tablet. Requires Replit login to save changes."
+version = "1.0.0"
+id = "artifacts/bts-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/bts-mobile/" ]
+localPort = 22419
+
+[services.development]
+run = "pnpm --filter @workspace/bts-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bts-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/bts-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "22419"
+BASE_PATH = "/bts-mobile/"

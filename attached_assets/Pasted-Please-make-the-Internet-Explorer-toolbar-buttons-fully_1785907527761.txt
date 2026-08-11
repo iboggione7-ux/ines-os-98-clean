@@ -1,0 +1,66 @@
+Please make the Internet Explorer toolbar buttons fully functional on every page that uses this browser-style layout.
+
+Refresh / Actualizar
+
+When the user clicks Refresh / Actualizar:
+
+* Reload the content of the current page.
+* Do not close or move the window.
+* Show the classic Windows hourglass cursor while it is loading.
+* Optionally disable the button briefly to avoid repeated clicks.
+* Once the page finishes reloading, restore the normal pink cursor.
+
+The loading effect can be short, around 500–800 ms, so the interaction is visible.
+
+Home / Inicio
+
+When the user clicks Home / Inicio, open a new custom browser homepage inside the same Internet Explorer window.
+
+Do not open Google.
+
+Create a pink, personalized retro homepage that matches the portfolio aesthetic.
+
+The homepage could include:
+
+* A title such as Inés Web Portal / Portal web de Inés
+* A small welcome message
+* Large shortcut buttons to:
+    * About Me
+    * Collections
+    * Material Lab
+    * Editorial
+    * Contact
+* A small retro search bar that searches only within my portfolio, not the web
+* Soft pink, lilac and violet Windows 98 styling
+
+The homepage must switch between English and Spanish with the portfolio language selector.
+
+Favorites / Favoritos
+
+When the user clicks Favorites / Favoritos, open a custom Favorites page inside the same browser window.
+
+This page should feel like my personal saved inspiration folder.
+
+For now, create these categories:
+
+* Favorite Garments / Prendas favoritas
+* Favorite Collections / Colecciones favoritas
+* Design Details I Love / Detalles de diseño que amo
+* Saved Inspiration / Inspiración guardada
+
+Each category can open into a visual gallery later.
+
+For now, keep clean image slots ready for me to upload the real images.
+
+Do not choose or generate images on your own.
+
+General behavior
+
+* All three buttons must work in both English and Spanish.
+* Keep the current retro Internet Explorer styling.
+* Do not open external browser tabs.
+* Open everything inside the existing portfolio browser window.
+* Add the classic pressed-button effect when clicking.
+* Preserve the Back and Forward navigation history when entering Home or Favorites.
+
+Before marking the task complete, test all three buttons visually in the preview.

@@ -1,0 +1,35 @@
+{
+  "id": "hearts-vest",
+  "emoji": "🩷",
+  "year": 2023,
+  "nameEs": "Chaleco de Corazones",
+  "nameEn": "Hearts Vest",
+  "typeEs": "Fotografía editorial · Proyecto personal",
+  "typeEn": "Editorial Photography · Personal project",
+  "descEs": "Chaleco de jean intervenido con corazones acolchados en tela y bordados a mano con canutillos. Una exploración del bordado como lenguaje afectivo y la ropa como superficie de expresión personal.",
+  "descEn": "Denim vest intervened with padded fabric hearts and hand-embroidered bugle beads. An exploration of embroidery as an affective language and clothing as a surface of personal expression.",
+  "heroImage": "/projects/hearts-vest/hero.jpg",
+  "heroPosition": "center top",
+  "gallery": [
+    { "src": "/projects/hearts-vest/front-confident.jpg",   "captionEs": "Frente — confiada",  "captionEn": "Front — confident" },
+    { "src": "/projects/hearts-vest/front-open.jpg",        "captionEs": "Frente — abierta",   "captionEn": "Front — open" },
+    { "src": "/projects/hearts-vest/front-calm.jpg",        "captionEs": "Frente — serena",    "captionEn": "Front — calm" },
+    { "src": "/projects/hearts-vest/selfie.jpg",            "captionEs": "Selfie",             "captionEn": "Selfie" },
+    { "src": "/projects/hearts-vest/front-dynamic.jpg",     "captionEs": "Frente — dinámica",  "captionEn": "Front — dynamic" },
+    { "src": "/projects/hearts-vest/back.jpg",              "captionEs": "Espalda",            "captionEn": "Back" },
+    { "src": "/projects/hearts-vest/street-bubble-2.jpg",   "captionEs": "Editorial — calle",  "captionEn": "Editorial — street" },
+    { "src": "/projects/hearts-vest/street-bubble-3.jpg",   "captionEs": "Editorial — calle",  "captionEn": "Editorial — street" },
+    { "src": "/projects/hearts-vest/editorial-032c.jpg",    "captionEs": "Editorial — 032c",   "captionEn": "Editorial — 032c" },
+    { "src": "/projects/hearts-vest/street-magazines.jpg",  "captionEs": "Editorial — revistas","captionEn": "Editorial — magazines" },
+    { "src": "/projects/hearts-vest/street-action-1.jpg",   "captionEs": "Editorial — acción", "captionEn": "Editorial — action" },
+    { "src": "/projects/hearts-vest/street-action-2.jpg",   "captionEs": "Editorial — acción", "captionEn": "Editorial — action" },
+    { "src": "/projects/hearts-vest/street-action-4.jpg",   "captionEs": "Editorial — acción", "captionEn": "Editorial — action" }
+  ],
+  "credits": [
+    { "labelEs": "Diseño de intervención", "labelEn": "Design & intervention", "value": "Inés María Boggione" },
+    { "labelEs": "Fotografía",              "labelEn": "Photography",            "value": "Inés Boggione, Gianna Gialdroni" },
+    { "labelEs": "Modelos",                 "labelEn": "Models",                 "value": "Martina Herrera, Melina Depaoli" },
+    { "labelEs": "Año",                     "labelEn": "Year",                   "value": "2023" },
+    { "labelEs": "Tipo",                    "labelEn": "Type",                   "useProjectType": true }
+  ]
+}

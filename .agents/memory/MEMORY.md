@@ -1,0 +1,4 @@
+- [Object storage + auth setup](object-storage-auth-setup.md) — both are fully wired; Uppy v5 needs React version override in root package.json
+- [Orval / Zod v3 compatibility](orval-zod-v3.md) — orval v8.23 generates Zod v4 methods; avoid format: email/uri and type: integer in openapi.yaml
+- [API server seed path](api-server-seed-path.md) — process.cwd() is artifacts/api-server/, not workspace root; use fileURLToPath(import.meta.url) + 3 levels up from dist/
+- [New lib composite tsconfig](new-lib-tsconfig.md) — libs added as tsconfig references must have composite: true; Vite libs need vite/client in types array

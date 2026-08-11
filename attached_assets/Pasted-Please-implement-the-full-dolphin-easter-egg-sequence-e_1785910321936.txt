@@ -1,0 +1,65 @@
+Please implement the full dolphin easter egg sequence exactly like this:
+
+1. Warning window
+
+When the user double-clicks the dolphin shortcut, open a classic Windows 98 warning dialog:
+
+Warning
+This file may contain a virus.
+Are you sure you want to continue?
+
+Buttons: [Yes] [No]
+
+Both buttons must trigger the same sequence.
+
+2. Fast fake-virus chaos
+
+Immediately after clicking either button, trigger a very fast and exaggerated fake-virus effect for approximately 5–7 seconds.
+
+* Fill the entire desktop with many, many pixelated dolphins.
+* Use approximately the same visual density as the existing bubble screensaver.
+* Dolphins should move very quickly in every direction: left, right, up, down and diagonally.
+* Use different sizes and slightly different speeds so the screen feels completely chaotic.
+* Dolphins may enter and leave through every edge of the desktop.
+* The effect should cover the whole visible desktop, including behind and in front of open windows where appropriate.
+
+At the same time:
+
+* Make all desktop icons move rapidly in different directions.
+* They should shake, slide and bounce around the desktop so it looks like the computer has gone crazy.
+* The movement should be much faster and more dramatic than a gentle floating animation.
+* Do not permanently change their saved positions.
+* Store every icon’s original coordinates before the animation begins.
+
+Add:
+
+* A classic Windows error sound at the beginning.
+* Bubble/water sounds during the chaos.
+* A short dolphin click or splash sound near the end.
+
+3. Final message
+
+After the chaotic animation, stop everything suddenly and show a Windows 98 dialog:
+
+Relax.
+I’m just a dolphin.
+
+Button: [OK]
+
+4. Full restoration
+
+When the user clicks OK:
+
+* Remove every animated dolphin.
+* Return every desktop icon to its exact original position.
+* Restore all windows, taskbar elements and desktop interactions.
+* Remove all temporary animation classes, overlays and event listeners.
+* The desktop must look exactly as it did before opening the easter egg.
+
+Important
+
+* Do not allow the animation to permanently break icon positions.
+* Prevent the user from activating the dolphin easter egg multiple times simultaneously.
+* Keep the visual style pixelated and authentic to Windows 98.
+* Do not redesign any existing desktop elements.
+* Test the complete sequence from beginning to end before marking it finished.

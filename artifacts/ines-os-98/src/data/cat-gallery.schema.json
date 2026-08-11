@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ines-os-98/cat-gallery.schema.json",
+  "title": "CatGallery",
+  "description": "Schema for cat-sitting gallery seed entries. This file is the source of truth for the initial cat_gallery database rows.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/definitions/CatEntry"
+  },
+  "definitions": {
+    "CatEntry": {
+      "title": "CatEntry",
+      "type": "object",
+      "required": ["src", "caption"],
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Public-folder path to the photo (e.g. /cats/sitting-01-luna.jpg)"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Caption in Spanish — cat name and/or context"
+        },
+        "captionEn": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional English caption override"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional Spanish date string shown under the caption"
+        },
+        "dateEn": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional English date string override"
+        }
+      }
+    }
+  }
+}

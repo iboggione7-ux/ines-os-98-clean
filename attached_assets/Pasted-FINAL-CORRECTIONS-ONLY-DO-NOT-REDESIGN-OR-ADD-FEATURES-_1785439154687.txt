@@ -1,0 +1,129 @@
+FINAL CORRECTIONS ONLY — DO NOT REDESIGN OR ADD FEATURES
+
+Continue from the current working version.
+
+Do not redesign the interface, do not change the palette, and do not add any new applications or game modes.
+
+Only make the following corrections:
+
+1. Remove Dress Up Mode completely
+
+Inside the Paint application, remove:
+
+* Dress Up Mode
+* the character / creature / mannequin
+* clothing items
+* the choice between Classic Paint and Dress Up
+
+Paint must open directly as a single classic painting application.
+
+There should be no mode-selection screen.
+
+Keep only the functional drawing tools already created.
+
+2. Correct application names
+
+Use these window titles:
+
+* Paint in English
+* Pintura in Spanish
+
+Use these titles for Minesweeper:
+
+* Minesweeper in English
+* Buscaminas in Spanish
+
+Make sure the title changes correctly with the language switch.
+
+Do not use “Painting” as the application name.
+
+3. Restore the Windows 98-style boot image
+
+The loading screen currently shows a newly invented AI-generated icon.
+
+Remove that custom icon.
+
+Restore a recognizable Windows 98-inspired boot-screen composition, adapted to the portfolio identity.
+
+It should include:
+
+INÉS OS 98
+
+Loading Creativity…
+
+Use a nostalgic pixelated Windows 95/98 visual language:
+
+* retro rectangular logo composition
+* pixelated details
+* classic 1990s operating-system feeling
+* pink and pastel customization
+
+Do not display the Microsoft logo, official Windows logo, or the words “Microsoft Windows.”
+
+Do not create a modern rounded app icon.
+
+The result should feel like a fictional pastel operating system from 1998.
+
+4. Fix the bottom taskbar
+
+The taskbar still displays application names as long written buttons.
+
+Make all open-window taskbar buttons compact and mainly icon-based.
+
+Requirements:
+
+* show each application icon
+* hide long text labels
+* use short labels only when there is plenty of screen space
+* use the CD icon for Media Player
+* every application must have a distinct icon
+* buttons must remain clickable to minimize and restore windows
+* prevent overflow on small screens
+
+5. Fix windows opening underneath the top menu
+
+Application windows currently open underneath the permanent top bar, hiding the title bar and close button.
+
+Fix the window-positioning system so:
+
+* every window opens below the top bar
+* the entire title bar is visible
+* minimize, maximize and close are always accessible
+* windows cannot be dragged behind the top bar
+* windows cannot go below the bottom taskbar
+* windows remain inside the usable viewport
+* on smaller screens, windows automatically resize or open nearly full-screen
+* resizing or rotating the device recalculates the position
+
+Do not hide the top bar or the taskbar as a workaround.
+
+Important preservation rules
+
+Do not modify:
+
+* Messenger
+* Media Player
+* Recycle Bin and its text
+* About Inés OS 98
+* bilingual system
+* cursor
+* sounds
+* screensavers
+* existing desktop applications
+* current portfolio placeholders
+
+Do not add any other games.
+
+The only playful applications should be:
+
+* Paint
+* Minesweeper
+
+After making these changes, test:
+
+* Paint opens directly without a mode selector
+* Minesweeper shows the correct translated title
+* windows can always be closed with the X
+* taskbar shows compact icons
+* boot screen no longer uses the invented modern icon
+* desktop works on laptop, tablet and mobile widths

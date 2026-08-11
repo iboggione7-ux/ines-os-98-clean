@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "INÉS OS 98"
+version = "1.0.0"
+id = "artifacts/ines-os-98"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22935
+
+[services.development]
+run = "pnpm --filter @workspace/ines-os-98 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ines-os-98", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ines-os-98/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22935"
+BASE_PATH = "/"

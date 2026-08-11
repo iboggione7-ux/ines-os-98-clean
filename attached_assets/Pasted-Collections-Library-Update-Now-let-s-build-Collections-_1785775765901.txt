@@ -1,0 +1,103 @@
+Collections Library (Update)
+
+Now let’s build “Collections I Always Come Back To”.
+
+This section should feel like my personal archive of fashion collections that have influenced my creative vision over the years.
+
+Structure
+
+Inside Collections I Always Come Back To, create one folder for each collection.
+
+Collections:
+
+* Loewe – Spring 2024 Menswear
+* Valentino – Fall 2023 Couture
+* Valentino – Fall 2022 Ready-to-Wear
+* Versace – Spring Summer 2023 Womenswear
+* Versace – Spring Summer 2023 Ready-to-Wear
+* Versace – Spring Summer 2022 Ready-to-Wear
+* Versace – Fall Winter 2022
+* Versace – Pre-Fall 2022
+* Versace – Fall Winter 2021
+* Vivienne Westwood – Spring 2023 Ready-to-Wear
+
+The Pinterest screenshots I sent are only references to identify the correct collections.
+
+Please replace every screenshot with official high-resolution runway images.
+
+⸻
+
+Inside each folder
+
+When opening a collection, first display a small Windows-98 style archive page.
+
+Example:
+
+Collection
+Versace Spring Summer 2023
+
+Designer
+Versace
+
+Category
+Ready-to-Wear
+
+Season
+Spring / Summer 2023
+
+Why I love it
+(Write a short paragraph based on my design language and aesthetic.)
+
+Then include a button or folder called:
+
+Open Gallery
+
+When clicked, it opens the gallery.
+
+⸻
+
+Gallery
+
+Each gallery should contain approximately 8–12 carefully selected runway images.
+
+Reuse the exact same gallery system already built for my portfolio projects:
+
+* thumbnail grid
+* image viewer
+* Previous / Next buttons
+* photo counter
+* close button
+* Windows 98 style
+
+⸻
+
+Personal notes
+
+Please don’t invent generic descriptions.
+
+Write each paragraph based on what genuinely characterizes that collection and why it connects with my work.
+
+Some recurring themes that inspire me are:
+
+* bold color palettes
+* denim
+* shine and sequins
+* tailoring
+* handcrafted details
+* embroidery
+* unusual silhouettes
+* contrasts between delicacy and structure
+* theatrical runway presentations
+* experimentation with materials
+
+Each collection should highlight its own unique qualities instead of repeating the same text.
+
+⸻
+
+Bilingual
+
+Everything except the official collection titles must automatically translate between Spanish and English, exactly like the rest of the website.
+
+⸻
+
+This section should feel like someone is browsing my personal creative archive inside INÉS OS 98, not simply looking at a folder full of runway images. The goal is to show the references that have genuinely shaped my visual language and creative identity.

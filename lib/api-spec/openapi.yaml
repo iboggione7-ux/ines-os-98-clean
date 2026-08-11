@@ -1,0 +1,2751 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: final-projects
+    description: Final Projects PDF gallery endpoints.
+  - name: Auth
+    description: Browser and mobile authentication endpoints.
+  - name: cats
+    description: Cat sitting gallery endpoints.
+  - name: storage
+    description: Object storage endpoints.
+  - name: editorial
+    description: Editorial photo archive endpoints.
+  - name: sustainability
+    description: Sustainability biomaterial experiment gallery endpoints.
+  - name: material-lab
+    description: Material Lab card photo and gallery upload endpoints.
+  - name: music
+    description: Music playlist endpoints.
+  - name: about
+    description: About Me bio endpoints.
+  - name: sketchbook
+    description: Sketchbook page management endpoints.
+  - name: collections
+    description: Fashion collections management endpoints.
+paths:
+  /final-projects/projects:
+    get:
+      tags: [final-projects]
+      operationId: getFinalProjects
+      summary: List all final project slugs with page count and cover
+      responses:
+        '200':
+          description: List of project summaries.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FinalProjectSummary'
+
+  /final-projects/pages:
+    get:
+      tags: [final-projects]
+      operationId: getFinalProjectPages
+      summary: Get pages for all projects or filtered by projectSlug
+      parameters:
+        - name: projectSlug
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of pages ordered by projectSlug and pageIndex.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FinalProjectPage'
+
+  /final-projects/projects/{slug}/upload:
+    post:
+      tags: [final-projects]
+      operationId: uploadFinalProjectPdf
+      summary: Upload and convert a PDF into page images for a project (admin only)
+      description: >
+        Downloads the PDF from objectPath in object storage, converts every page
+        to a PNG image using pdftoppm, stores each image back in object storage,
+        replaces all existing pages for that slug, and returns the new page list.
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadFinalProjectPdfRequest'
+      responses:
+        '201':
+          description: Pages created successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FinalProjectPage'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: PDF produced no page images.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /final-projects/projects/{slug}:
+    delete:
+      tags: [final-projects]
+      operationId: deleteFinalProject
+      summary: Remove all pages for a project slug (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Pages deleted.
+        '400':
+          description: Invalid slug.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Project not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /auth/user:
+    get:
+      tags: [Auth]
+      operationId: getCurrentAuthUser
+      summary: Get the currently authenticated user
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+      responses:
+        '200':
+          description: Auth status resolved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUserEnvelope'
+
+  /login:
+    get:
+      tags: [Auth]
+      operationId: beginBrowserLogin
+      summary: Start the browser OIDC login flow
+      parameters:
+        - name: returnTo
+          in: query
+          required: false
+          description: Relative path to redirect to after login (must start with `/`). Defaults to `/`.
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirect to the OIDC authorization endpoint.
+
+  /callback:
+    get:
+      tags: [Auth]
+      operationId: handleBrowserLoginCallback
+      summary: Complete the browser OIDC login flow
+      parameters:
+        - name: code
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: iss
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirect to the `returnTo` path on success (defaults to `/`) or `/api/login` on failure.
+
+  /logout:
+    get:
+      tags: [Auth]
+      operationId: logoutBrowserSession
+      summary: Clear the session and begin OIDC logout
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: returnTo
+          in: query
+          required: false
+          schema:
+            type: string
+            default: /
+      responses:
+        '302':
+          description: Redirect to the OIDC provider logout URL with a post-logout redirect back to the validated `returnTo` path.
+
+  /mobile-auth/token-exchange:
+    post:
+      tags: [Auth]
+      operationId: exchangeMobileAuthorizationCode
+      summary: Exchange a mobile OIDC code for a session token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MobileTokenExchangeRequest'
+      responses:
+        '200':
+          description: Session created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MobileTokenExchangeSuccess'
+        '400':
+          description: Missing or invalid required fields.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Token did not contain usable claims.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          description: Token exchange failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /mobile-auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logoutMobileSession
+      summary: Delete a mobile session token
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+      responses:
+        '200':
+          description: Logout processed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutSuccess'
+
+  /cats/gallery:
+    get:
+      tags: [cats]
+      operationId: getCatGallery
+      summary: Get all cat sitting gallery entries
+      responses:
+        '200':
+          description: List of cat gallery entries.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CatGalleryEntry'
+    post:
+      tags: [cats]
+      operationId: addCatGalleryEntry
+      summary: Add a new cat gallery entry (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddCatGalleryEntryRequest'
+      responses:
+        '201':
+          description: Entry created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatGalleryEntry'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cats/gallery/{id}:
+    delete:
+      tags: [cats]
+      operationId: deleteCatGalleryEntry
+      summary: Delete a cat gallery entry (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '204':
+          description: Entry deleted successfully.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Entry not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /editorial/behind-the-seams/credits:
+    get:
+      tags: [editorial]
+      operationId: getBehindTheSeamsCredits
+      summary: Get credit value overrides for the Behind the Seams project
+      responses:
+        '200':
+          description: Map of credit label to overridden value (or null to clear).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BehindTheSeamsCreditsOverrides'
+    patch:
+      tags: [editorial]
+      operationId: patchBehindTheSeamsCredits
+      summary: Upsert credit value overrides for the Behind the Seams project (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchBehindTheSeamsCreditsRequest'
+      responses:
+        '200':
+          description: Credits saved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BehindTheSeamsCreditsOverrides'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /editorial/behind-the-seams/captions:
+    get:
+      tags: [editorial]
+      operationId: getBehindTheSeamsCaptions
+      summary: Get all caption overrides for the Behind the Seams gallery
+      responses:
+        '200':
+          description: List of caption overrides.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BehindTheSeamsCaption'
+    patch:
+      tags: [editorial]
+      operationId: patchBehindTheSeamsCaption
+      summary: Upsert caption overrides for a single photo (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchBehindTheSeamsCaptionRequest'
+      responses:
+        '200':
+          description: Caption saved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BehindTheSeamsCaption'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /travel/captions:
+    get:
+      tags: [travel]
+      operationId: getTravelCaptions
+      summary: Get all location and date overrides for the Travel gallery
+      responses:
+        '200':
+          description: List of travel caption overrides.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TravelCaption'
+    patch:
+      tags: [travel]
+      operationId: patchTravelCaption
+      summary: Upsert location/date overrides for a single travel photo (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchTravelCaptionRequest'
+      responses:
+        '200':
+          description: Travel caption saved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TravelCaption'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /sustainability/experiments:
+    get:
+      tags: [sustainability]
+      operationId: getSustainabilityExperiments
+      summary: Get all biomaterial experiment slots
+      responses:
+        '200':
+          description: List of experiment slots (4 total; empty slots have src null).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SustainabilityExperiment'
+
+  /sustainability/experiments/reorder:
+    patch:
+      tags: [sustainability]
+      operationId: reorderSustainabilityExperiments
+      summary: Bulk-update sort order for experiment slots (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderSustainabilityExperimentsRequest'
+      responses:
+        '200':
+          description: Reorder successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok:
+                    type: boolean
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /sustainability/experiments/{slot}:
+    put:
+      tags: [sustainability]
+      operationId: putSustainabilityExperiment
+      summary: Set the photo for an experiment slot (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: slot
+          in: path
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutSustainabilityExperimentRequest'
+      responses:
+        '200':
+          description: Slot updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SustainabilityExperiment'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    patch:
+      tags: [sustainability]
+      operationId: patchSustainabilityExperiment
+      summary: Update title and description for an experiment slot (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: slot
+          in: path
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchSustainabilityExperimentRequest'
+      responses:
+        '200':
+          description: Slot updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SustainabilityExperiment'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    delete:
+      tags: [sustainability]
+      operationId: deleteSustainabilityExperiment
+      summary: Remove the photo for an experiment slot (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: slot
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '204':
+          description: Slot cleared.
+        '400':
+          description: Invalid slot.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cv/pages:
+    get:
+      tags: [cv]
+      operationId: getCvPages
+      summary: Get all CV page records
+      responses:
+        '200':
+          description: List of CV page records ordered by lang and pageIndex.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CvPage'
+
+  /cv/pages/convert:
+    post:
+      tags: [cv]
+      operationId: convertCvPdf
+      summary: Convert a CV PDF to page images without saving (admin only)
+      description: >
+        Downloads the PDF from the supplied objectPath in object storage,
+        converts every page to a PNG image using pdftoppm, stores each image
+        in object storage, and returns preview URLs — WITHOUT touching the
+        database. Call POST /cv/pages/commit to persist the result.
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConvertCvPdfRequest'
+      responses:
+        '200':
+          description: Conversion successful — preview data returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConvertCvPdfResponse'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: PDF produced no page images.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cv/pages/discard:
+    delete:
+      tags: [cv]
+      operationId: discardCvPreview
+      summary: Delete unconsumed preview images from object storage (admin only)
+      description: >
+        Deletes the supplied objectPaths from object storage without touching
+        the database. Call this when the user cancels the confirmation sheet
+        after a /cv/pages/convert so that orphaned images are cleaned up.
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DiscardCvPreviewRequest'
+      responses:
+        '204':
+          description: Images deleted (or already absent).
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cv/pages/commit:
+    post:
+      tags: [cv]
+      operationId: commitCvPages
+      summary: Persist converted CV page images to the database (admin only)
+      description: >
+        Replaces all existing pages for the given language with the supplied
+        objectPaths (from a prior /cv/pages/convert call) and returns the new
+        page list.
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommitCvPagesRequest'
+      responses:
+        '201':
+          description: Pages committed successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CvPage'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cv/preview-image:
+    get:
+      tags: [cv]
+      operationId: getCvPreviewImage
+      summary: Stream a converted-but-not-yet-committed CV page image (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: path
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Image binary.
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Missing path.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cv/pages/upload:
+    post:
+      tags: [cv]
+      operationId: uploadCvPdf
+      summary: Upload and convert a CV PDF to page images (admin only)
+      description: >
+        Downloads the PDF from the supplied objectPath in object storage,
+        converts every page to a PNG image using pdftoppm, stores each image
+        back in object storage, replaces all existing pages for the given lang,
+        and returns the new page list.
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadCvPdfRequest'
+      responses:
+        '201':
+          description: Pages created successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CvPage'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /cv/pages/lang/{lang}:
+    delete:
+      tags: [cv]
+      operationId: deleteCvPagesByLang
+      summary: Remove all CV pages for a language (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: lang
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Pages deleted.
+        '400':
+          description: Invalid lang.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /about/bio:
+    get:
+      tags: [about]
+      operationId: getAboutBio
+      summary: Get the About Me bio text (ES + EN)
+      responses:
+        '200':
+          description: Current bio text (fields are null if not yet saved).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AboutBio'
+    put:
+      tags: [about]
+      operationId: putAboutBio
+      summary: Save the About Me bio text (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutAboutBioRequest'
+      responses:
+        '200':
+          description: Bio updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AboutBio'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /music/tracks:
+    get:
+      tags: [music]
+      operationId: getMusicTracks
+      summary: Get all music tracks ordered by playlist and sort order
+      responses:
+        '200':
+          description: List of music tracks.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MusicTrack'
+    post:
+      tags: [music]
+      operationId: addMusicTrack
+      summary: Add a new track to a playlist (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddMusicTrackRequest'
+      responses:
+        '201':
+          description: Track created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MusicTrack'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /music/tracks/reorder:
+    patch:
+      tags: [music]
+      operationId: reorderMusicTracks
+      summary: Bulk-update sort order for tracks within a playlist (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderMusicTracksRequest'
+      responses:
+        '200':
+          description: Reorder successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok:
+                    type: boolean
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /music/tracks/{id}:
+    patch:
+      tags: [music]
+      operationId: patchMusicTrack
+      summary: Update a track's title, artist, or preview URL (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchMusicTrackRequest'
+      responses:
+        '200':
+          description: Track updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MusicTrack'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Track not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    delete:
+      tags: [music]
+      operationId: deleteMusicTrack
+      summary: Remove a track (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '204':
+          description: Track deleted.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Track not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /material-lab/cards:
+    get:
+      tags: [material-lab]
+      operationId: getMaterialLabCards
+      summary: Get all uploaded material card photos
+      responses:
+        '200':
+          description: List of material lab card photo entries.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MaterialLabCard'
+
+  /material-lab/cards/{key}:
+    put:
+      tags: [material-lab]
+      operationId: putMaterialLabCard
+      summary: Upload or replace the photo for a named material card (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PutMaterialLabCardRequest'
+      responses:
+        '200':
+          description: Card updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialLabCard'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /material-lab/cards/{key}/photo:
+    delete:
+      tags: [material-lab]
+      operationId: deleteMaterialLabCardPhoto
+      summary: Remove the uploaded photo for a card, reverting to placeholder (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Photo deleted.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /material-lab/gallery:
+    get:
+      tags: [material-lab]
+      operationId: getMaterialLabGallery
+      summary: Get all gallery photos ordered by sort order
+      responses:
+        '200':
+          description: List of gallery photo entries.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MaterialLabGalleryEntry'
+    post:
+      tags: [material-lab]
+      operationId: addMaterialLabGalleryPhoto
+      summary: Add a photo to the gallery (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddMaterialLabGalleryRequest'
+      responses:
+        '201':
+          description: Gallery entry created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialLabGalleryEntry'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /material-lab/gallery/reorder:
+    patch:
+      tags: [material-lab]
+      operationId: reorderMaterialLabGallery
+      summary: Bulk-update sort order for gallery photos (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderMaterialLabGalleryRequest'
+      responses:
+        '200':
+          description: Reorder successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok:
+                    type: boolean
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /material-lab/gallery/{id}:
+    delete:
+      tags: [material-lab]
+      operationId: deleteMaterialLabGalleryPhoto
+      summary: Remove a gallery photo (admin only)
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationSessionHeader'
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '204':
+          description: Photo deleted.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Entry not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /storage/uploads/request-url:
+    post:
+      tags: [storage]
+      operationId: requestUploadUrl
+      summary: Request a presigned URL for file upload
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadUrlRequest'
+      responses:
+        '200':
+          description: Presigned upload URL generated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadUrlResponse'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /sketchbook/pages:
+    get:
+      tags: [sketchbook]
+      operationId: getSketchbookPages
+      summary: Get all sketchbook pages
+      responses:
+        '200':
+          description: List of sketchbook pages.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SketchbookPage'
+    post:
+      tags: [sketchbook]
+      operationId: addSketchbookPage
+      summary: Add a new sketchbook page (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddSketchbookPageRequest'
+      responses:
+        '201':
+          description: Page created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SketchbookPage'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /sketchbook/pages/reorder:
+    patch:
+      tags: [sketchbook]
+      operationId: reorderSketchbookPages
+      summary: Reorder sketchbook pages (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderSketchbookPagesRequest'
+      responses:
+        '200':
+          description: Reorder applied.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /sketchbook/pages/{id}:
+    patch:
+      tags: [sketchbook]
+      operationId: patchSketchbookPage
+      summary: Update metadata of a sketchbook page (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchSketchbookPageRequest'
+      responses:
+        '200':
+          description: Page updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SketchbookPage'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Page not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    delete:
+      tags: [sketchbook]
+      operationId: deleteSketchbookPage
+      summary: Delete a sketchbook page (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '204':
+          description: Page deleted successfully.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Page not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections:
+    get:
+      tags: [collections]
+      operationId: getCollections
+      summary: List all collections with sections and images
+      responses:
+        '200':
+          description: Collections list.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Collection'
+    post:
+      tags: [collections]
+      operationId: createCollection
+      summary: Create a new collection (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCollectionRequest'
+      responses:
+        '201':
+          description: Collection created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: ID already exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections/reorder:
+    patch:
+      tags: [collections]
+      operationId: reorderCollections
+      summary: Bulk-update sort order for collections (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderCollectionsRequest'
+      responses:
+        '200':
+          description: Reordered successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections/{id}:
+    get:
+      tags: [collections]
+      operationId: getCollection
+      summary: Get a single collection with sections and images
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Collection.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+        '404':
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    patch:
+      tags: [collections]
+      operationId: patchCollection
+      summary: Update collection metadata (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchCollectionRequest'
+      responses:
+        '200':
+          description: Updated collection.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    delete:
+      tags: [collections]
+      operationId: deleteCollection
+      summary: Delete a collection (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deleted.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections/{id}/cover:
+    put:
+      tags: [collections]
+      operationId: setCollectionCover
+      summary: Set the cover photo for a collection (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetCollectionCoverRequest'
+      responses:
+        '200':
+          description: Cover set.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  src:
+                    type: string
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    delete:
+      tags: [collections]
+      operationId: deleteCollectionCover
+      summary: Remove the cover photo (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deleted.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections/{id}/cover/photo:
+    get:
+      tags: [collections]
+      operationId: getCollectionCoverPhoto
+      summary: Proxy for a collection cover stored in object storage
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Photo binary.
+          content:
+            image/*:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: No cover.
+
+  /collections/{id}/sections/{type}:
+    patch:
+      tags: [collections]
+      operationId: patchCollectionSection
+      summary: Update section description text (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchCollectionSectionRequest'
+      responses:
+        '200':
+          description: Updated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections/{id}/sections/{type}/images:
+    post:
+      tags: [collections]
+      operationId: addCollectionImage
+      summary: Add an image to a collection section (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddCollectionImageRequest'
+      responses:
+        '201':
+          description: Image added.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionSectionImage'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections/images/{imageId}:
+    delete:
+      tags: [collections]
+      operationId: deleteCollectionImage
+      summary: Remove a section image (admin only)
+      parameters:
+        - $ref: '#/components/parameters/SessionCookie'
+        - name: imageId
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '204':
+          description: Deleted.
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /collections/images/{imageId}/photo:
+    get:
+      tags: [collections]
+      operationId: getCollectionImagePhoto
+      summary: Proxy for a section image stored in object storage
+      parameters:
+        - name: imageId
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Photo binary.
+          content:
+            image/*:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Not found.
+
+components:
+  parameters:
+    AuthorizationSessionHeader:
+      name: Authorization
+      in: header
+      required: false
+      description: Opaque session token — `Bearer <sid>`.
+      schema:
+        type: string
+    SessionCookie:
+      name: sid
+      in: cookie
+      required: false
+      description: Browser session cookie.
+      schema:
+        type: string
+
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    AuthUser:
+      type: object
+      required: [id, email, firstName, lastName, profileImageUrl]
+      properties:
+        id:
+          type: string
+        email:
+          type: [string, 'null']
+        firstName:
+          type: [string, 'null']
+        lastName:
+          type: [string, 'null']
+        profileImageUrl:
+          type: [string, 'null']
+
+    AuthUserEnvelope:
+      type: object
+      required: [user]
+      properties:
+        user:
+          oneOf:
+            - $ref: '#/components/schemas/AuthUser'
+            - type: 'null'
+
+    MobileTokenExchangeRequest:
+      type: object
+      required: [code, code_verifier, redirect_uri, state]
+      properties:
+        code:
+          type: string
+          minLength: 1
+        code_verifier:
+          type: string
+          minLength: 1
+        redirect_uri:
+          type: string
+          minLength: 1
+        state:
+          type: string
+          minLength: 1
+        nonce:
+          type: string
+          minLength: 1
+
+    MobileTokenExchangeSuccess:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+
+    LogoutSuccess:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    CatGalleryEntry:
+      type: object
+      required: [id, src, caption]
+      properties:
+        id:
+          type: number
+        src:
+          type: string
+        caption:
+          type: string
+        captionEn:
+          type: [string, 'null']
+        date:
+          type: [string, 'null']
+        dateEn:
+          type: [string, 'null']
+        sortOrder:
+          type: number
+        createdAt:
+          type: string
+
+    AddCatGalleryEntryRequest:
+      type: object
+      required: [src, caption]
+      properties:
+        src:
+          type: string
+          minLength: 1
+        caption:
+          type: string
+          minLength: 1
+        captionEn:
+          type: string
+        date:
+          type: string
+        dateEn:
+          type: string
+
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: Original file name.
+        size:
+          type: number
+          minimum: 1
+          description: File size in bytes.
+        contentType:
+          type: string
+          minLength: 1
+          description: MIME type of the file (e.g. `image/jpeg`).
+
+    BehindTheSeamsCaption:
+      type: object
+      required: [id, src, updatedAt]
+      properties:
+        id:
+          type: number
+        src:
+          type: string
+        captionEs:
+          type: [string, 'null']
+        captionEn:
+          type: [string, 'null']
+        updatedAt:
+          type: string
+
+    BehindTheSeamsCreditsOverrides:
+      type: object
+      additionalProperties:
+        type: [string, 'null']
+
+    PatchBehindTheSeamsCreditsRequest:
+      type: object
+      required: [overrides]
+      properties:
+        overrides:
+          type: object
+          additionalProperties:
+            type: [string, 'null']
+
+    PatchBehindTheSeamsCaptionRequest:
+      type: object
+      required: [src]
+      properties:
+        src:
+          type: string
+          minLength: 1
+        captionEs:
+          type: [string, 'null']
+        captionEn:
+          type: [string, 'null']
+
+    TravelCaption:
+      type: object
+      required: [id, photoId, updatedAt]
+      properties:
+        id:
+          type: number
+        photoId:
+          type: number
+        locationEs:
+          type: [string, 'null']
+        locationEn:
+          type: [string, 'null']
+        dateEs:
+          type: [string, 'null']
+        dateEn:
+          type: [string, 'null']
+        updatedAt:
+          type: string
+
+    PatchTravelCaptionRequest:
+      type: object
+      required: [photoId]
+      properties:
+        photoId:
+          type: number
+        locationEs:
+          type: [string, 'null']
+        locationEn:
+          type: [string, 'null']
+        dateEs:
+          type: [string, 'null']
+        dateEn:
+          type: [string, 'null']
+
+    SustainabilityExperiment:
+      type: object
+      required: [slotIndex, sortOrder]
+      properties:
+        slotIndex:
+          type: number
+        sortOrder:
+          type: number
+        src:
+          type: [string, 'null']
+        titleEs:
+          type: [string, 'null']
+        titleEn:
+          type: [string, 'null']
+        descEs:
+          type: [string, 'null']
+        descEn:
+          type: [string, 'null']
+        updatedAt:
+          type: [string, 'null']
+
+    ReorderSustainabilityExperimentsRequest:
+      type: object
+      required: [order]
+      properties:
+        order:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [slotIndex, sortOrder]
+            properties:
+              slotIndex:
+                type: number
+              sortOrder:
+                type: number
+
+    PutSustainabilityExperimentRequest:
+      type: object
+      required: [src]
+      properties:
+        src:
+          type: string
+          minLength: 1
+
+    PatchSustainabilityExperimentRequest:
+      type: object
+      properties:
+        titleEs:
+          type: string
+        titleEn:
+          type: string
+        descEs:
+          type: string
+        descEn:
+          type: string
+
+    CvPage:
+      type: object
+      required: [id, lang, pageIndex, src, createdAt]
+      properties:
+        id:
+          type: number
+        lang:
+          type: string
+        pageIndex:
+          type: number
+        src:
+          type: string
+        createdAt:
+          type: string
+
+    ConvertCvPdfRequest:
+      type: object
+      required: [objectPath, lang]
+      properties:
+        objectPath:
+          type: string
+          minLength: 1
+        lang:
+          type: string
+          minLength: 1
+
+    ConvertCvPdfPagePreview:
+      type: object
+      required: [objectPath, previewSrc]
+      properties:
+        objectPath:
+          type: string
+        previewSrc:
+          type: string
+
+    ConvertCvPdfResponse:
+      type: object
+      required: [lang, pages]
+      properties:
+        lang:
+          type: string
+        pages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConvertCvPdfPagePreview'
+
+    DiscardCvPreviewRequest:
+      type: object
+      required: [objectPaths]
+      properties:
+        objectPaths:
+          type: array
+          items:
+            type: string
+          minItems: 1
+
+    CommitCvPagesRequest:
+      type: object
+      required: [lang, objectPaths]
+      properties:
+        lang:
+          type: string
+          minLength: 1
+        objectPaths:
+          type: array
+          items:
+            type: string
+          minItems: 1
+
+    UploadCvPdfRequest:
+      type: object
+      required: [objectPath, lang]
+      properties:
+        objectPath:
+          type: string
+          minLength: 1
+        lang:
+          type: string
+          minLength: 1
+
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          description: Presigned GCS URL for PUT upload.
+        objectPath:
+          type: string
+          description: Normalized object path (e.g. `/objects/uploads/uuid`). Store this in the database.
+        metadata:
+          $ref: '#/components/schemas/UploadUrlRequest'
+
+    MaterialLabCard:
+      type: object
+      required: [cardKey]
+      properties:
+        cardKey:
+          type: string
+        src:
+          type: [string, 'null']
+        updatedAt:
+          type: [string, 'null']
+
+    PutMaterialLabCardRequest:
+      type: object
+      required: [src]
+      properties:
+        src:
+          type: string
+          minLength: 1
+
+    MaterialLabGalleryEntry:
+      type: object
+      required: [id, src, sortOrder]
+      properties:
+        id:
+          type: number
+        src:
+          type: string
+        sortOrder:
+          type: number
+        createdAt:
+          type: [string, 'null']
+
+    AddMaterialLabGalleryRequest:
+      type: object
+      required: [src]
+      properties:
+        src:
+          type: string
+          minLength: 1
+
+    ReorderMaterialLabGalleryRequest:
+      type: object
+      required: [order]
+      properties:
+        order:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [id, sortOrder]
+            properties:
+              id:
+                type: number
+              sortOrder:
+                type: number
+
+    MusicTrack:
+      type: object
+      required: [id, playlistKey, title, artist, art, sortOrder]
+      properties:
+        id:
+          type: number
+        playlistKey:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        art:
+          type: string
+        previewUrl:
+          type: [string, 'null']
+        sortOrder:
+          type: number
+
+    AddMusicTrackRequest:
+      type: object
+      required: [playlistKey, title, artist]
+      properties:
+        playlistKey:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          minLength: 1
+        artist:
+          type: string
+          minLength: 1
+        art:
+          type: string
+        previewUrl:
+          type: string
+
+    PatchMusicTrackRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+        artist:
+          type: string
+          minLength: 1
+        previewUrl:
+          type: string
+
+    ReorderMusicTracksRequest:
+      type: object
+      required: [order]
+      properties:
+        order:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [id, sortOrder]
+            properties:
+              id:
+                type: number
+              sortOrder:
+                type: number
+
+    AboutBio:
+      type: object
+      properties:
+        bioEs:
+          type: [string, 'null']
+        bioEn:
+          type: [string, 'null']
+        messengerReplyEs:
+          type: [string, 'null']
+        messengerReplyEn:
+          type: [string, 'null']
+        updatedAt:
+          type: [string, 'null']
+
+    PutAboutBioRequest:
+      type: object
+      required: [bioEs, bioEn]
+      properties:
+        bioEs:
+          type: string
+        bioEn:
+          type: string
+        messengerReplyEs:
+          type: string
+        messengerReplyEn:
+          type: string
+
+    SketchbookPage:
+      type: object
+      required: [id, src, sortOrder]
+      properties:
+        id:
+          type: number
+        src:
+          type: string
+        chapter:
+          type: [string, 'null']
+        captionEs:
+          type: [string, 'null']
+        captionEn:
+          type: [string, 'null']
+        annotationEs:
+          type: [string, 'null']
+        annotationEn:
+          type: [string, 'null']
+        sortOrder:
+          type: number
+        createdAt:
+          type: string
+
+    AddSketchbookPageRequest:
+      type: object
+      required: [src]
+      properties:
+        src:
+          type: string
+          minLength: 1
+        chapter:
+          type: string
+        captionEs:
+          type: string
+        captionEn:
+          type: string
+        annotationEs:
+          type: string
+        annotationEn:
+          type: string
+
+    PatchSketchbookPageRequest:
+      type: object
+      properties:
+        chapter:
+          type: [string, 'null']
+        captionEs:
+          type: [string, 'null']
+        captionEn:
+          type: [string, 'null']
+        annotationEs:
+          type: [string, 'null']
+        annotationEn:
+          type: [string, 'null']
+
+    ReorderSketchbookPagesRequest:
+      type: object
+      required: [order]
+      properties:
+        order:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [id, sortOrder]
+            properties:
+              id:
+                type: number
+              sortOrder:
+                type: number
+
+    CollectionSectionImage:
+      type: object
+      required: [id, src, groupSortOrder, sortOrder]
+      properties:
+        id:
+          type: number
+        src:
+          type: string
+        groupLabel:
+          type: [string, 'null']
+        groupSortOrder:
+          type: number
+        sortOrder:
+          type: number
+
+    CollectionSection:
+      type: object
+      required: [id, type, titleEn, titleEs, sortOrder, images]
+      properties:
+        id:
+          type: number
+        type:
+          type: string
+        titleEn:
+          type: string
+        titleEs:
+          type: string
+        descEn:
+          type: [string, 'null']
+        descEs:
+          type: [string, 'null']
+        sortOrder:
+          type: number
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionSectionImage'
+
+    Collection:
+      type: object
+      required: [id, nameEn, nameEs, sortOrder, sections]
+      properties:
+        id:
+          type: string
+        nameEn:
+          type: string
+        nameEs:
+          type: string
+        year:
+          type: [string, 'null']
+        cover:
+          type: [string, 'null']
+        descEn:
+          type: [string, 'null']
+        descEs:
+          type: [string, 'null']
+        editorialId:
+          type: [string, 'null']
+        sortOrder:
+          type: number
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionSection'
+
+    CreateCollectionRequest:
+      type: object
+      required: [id, nameEn, nameEs]
+      properties:
+        id:
+          type: string
+          minLength: 1
+        nameEn:
+          type: string
+          minLength: 1
+        nameEs:
+          type: string
+          minLength: 1
+        year:
+          type: string
+        descEn:
+          type: string
+        descEs:
+          type: string
+        editorialId:
+          type: string
+
+    PatchCollectionRequest:
+      type: object
+      properties:
+        nameEn:
+          type: string
+          minLength: 1
+        nameEs:
+          type: string
+          minLength: 1
+        year:
+          type: [string, 'null']
+        descEn:
+          type: [string, 'null']
+        descEs:
+          type: [string, 'null']
+        editorialId:
+          type: [string, 'null']
+
+    SetCollectionCoverRequest:
+      type: object
+      required: [src]
+      properties:
+        src:
+          type: string
+          minLength: 1
+
+    AddCollectionImageRequest:
+      type: object
+      required: [src]
+      properties:
+        src:
+          type: string
+          minLength: 1
+        groupLabel:
+          type: string
+        groupSortOrder:
+          type: number
+
+    PatchCollectionSectionRequest:
+      type: object
+      properties:
+        descEn:
+          type: [string, 'null']
+        descEs:
+          type: [string, 'null']
+
+    ReorderCollectionsRequest:
+      type: object
+      required: [order]
+      properties:
+        order:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [id, sortOrder]
+            properties:
+              id:
+                type: string
+              sortOrder:
+                type: number
+
+    FinalProjectPage:
+      type: object
+      required: [id, projectSlug, pageIndex, src, createdAt]
+      properties:
+        id:
+          type: number
+        projectSlug:
+          type: string
+        pageIndex:
+          type: number
+        src:
+          type: string
+        createdAt:
+          type: string
+
+    FinalProjectSummary:
+      type: object
+      required: [slug, pageCount]
+      properties:
+        slug:
+          type: string
+        pageCount:
+          type: number
+        coverSrc:
+          type: string
+          nullable: true
+
+    UploadFinalProjectPdfRequest:
+      type: object
+      required: [objectPath]
+      properties:
+        objectPath:
+          type: string
+          minLength: 1

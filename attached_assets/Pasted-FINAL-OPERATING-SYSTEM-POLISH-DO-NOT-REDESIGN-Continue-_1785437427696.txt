@@ -1,0 +1,305 @@
+FINAL OPERATING SYSTEM POLISH — DO NOT REDESIGN
+
+Continue from the current project.
+
+Do not redesign the existing aesthetic. Keep exactly:
+
+* the light blue desktop
+* the pastel pink and lilac palette
+* the pink pixel cursor
+* Messenger
+* Media Player
+* Recycle Bin and all its current text
+* About Inés OS 98
+* draggable windows
+* the current Windows 98 inspired style
+* the complete English / Spanish language switch
+
+This stage is only to complete and polish the operating system before adding portfolio content.
+
+1. Boot screen
+
+Replace the current Windows 95 boot screen.
+
+It must display:
+
+INÉS OS 98
+
+Loading Creativity…
+
+Use the current pink loading screen aesthetic.
+
+Add a progress bar and, when loading finishes, briefly display:
+
+Creativity loaded successfully.
+
+Then open the desktop.
+
+Add a nostalgic startup sound when the desktop appears.
+
+Do not display “Windows 95” anywhere.
+
+2. System information
+
+In the Properties / About dialog, use:
+
+INÉS OS 98
+Version 1.0
+A fashion design portfolio operating system.
+Build 09-09-1998
+
+Replace “User” with:
+
+Registered to: Inés Boggione
+
+Make sure the surname is spelled Boggione.
+
+3. Desktop icons
+
+Keep every desktop icon different, but replace the current modern-looking custom icons.
+
+Use the pixel-art references I provided.
+
+The final icons must feel like authentic Windows 95/98 icons recolored with pink, lilac, light blue and white.
+
+Requirements:
+
+* visibly pixelated
+* classic Windows proportions
+* pastel colors
+* small cute details
+* no smooth vector-style icons
+* no repeated folder icons
+* no newly invented modern icon style
+
+Use different icons for each application.
+
+Also add shortcuts for:
+
+* Translation Hub
+* Fashion Production
+* Paint
+* Games
+
+Do not place Cats.exe or Dolphin.exe visibly on the main desktop. They will be hidden easter eggs later.
+
+4. Permanent top menu
+
+Keep the permanent desktop menu bar:
+
+* File
+* Edit
+* View
+* Help
+
+Every visible menu option must work.
+
+Do not include menu options that do nothing.
+
+All menu items must translate completely when switching languages.
+
+5. Complete bilingual system
+
+The English / Español switch must translate the entire interface without reloading.
+
+This includes:
+
+* desktop icon labels
+* top menu
+* dropdown menus
+* Start menu
+* window titles
+* buttons
+* dialogs
+* Properties
+* tooltips
+* taskbar
+* Paint
+* Games
+* error messages
+* shutdown messages
+
+Do not translate only Start / Inicio.
+
+Messenger and Media Player may keep their names.
+
+6. Taskbar
+
+Replace text-only taskbar buttons with compact icon buttons.
+
+Use:
+
+* Messenger icon
+* CD icon for Media Player
+* unique application icon for every open window
+
+The icon must be the main visual element.
+
+A short text label may appear only if there is enough space.
+
+Make sure open windows still appear in the taskbar and can be restored from it.
+
+7. Window bugs and screen sizes
+
+Fix the current window-control bugs.
+
+Every window must always have visible and working:
+
+* minimize
+* maximize / restore
+* close
+
+Make sure buttons do not disappear when windows are moved or resized.
+
+Prevent windows and desktop icon labels from being cut off at the bottom or sides.
+
+Improve responsiveness for laptop, tablet and smaller screens.
+
+Keep the taskbar visible and prevent windows from extending underneath it.
+
+8. More pink details
+
+Keep the current blue desktop background, but add slightly more pastel pink to small interface details such as:
+
+* active title bars
+* selected buttons
+* highlights
+* borders
+* taskbar accents
+* menu selection states
+
+Do not turn the desktop wallpaper pink.
+
+9. System sounds
+
+Add subtle nostalgic computer sounds for:
+
+* startup
+* opening a window
+* closing a window
+* minimizing
+* maximizing
+* clicking buttons
+* warning / error
+* shutdown
+
+Keep volume gentle and never play multiple sounds loudly at the same time.
+
+Include a mute / volume control.
+
+10. Screensaver
+
+Add an automatic screensaver after approximately 2–3 minutes of inactivity.
+
+Create two selectable pixel-art screensavers:
+
+* pastel pixel bubbles moving around the screen
+* pixel dolphins swimming across the screen
+
+Optional small hearts and stars may appear as secondary details.
+
+The screensaver must stop immediately when the visitor moves the mouse, clicks, touches the screen or presses a key.
+
+Add a simple Settings option where the user can select:
+
+* Bubbles
+* Dolphins
+* Off
+
+Do not let the screensaver interrupt normal use before the inactivity delay.
+
+11. Paint application
+
+Create a functional Windows 98 inspired Paint application with two modes.
+
+Classic Paint
+
+Include:
+
+* pencil
+* brush
+* eraser
+* fill bucket
+* pastel color palette
+* brush-size selector
+* undo
+* clear canvas
+* new canvas
+* save / download drawing as an image
+
+Dress Up Mode
+
+Include:
+
+* a neutral fashion model or mannequin
+* draggable clothing pieces
+* tops
+* skirts
+* pants
+* dresses
+* jackets
+* accessories
+* layering
+* remove garment
+* reset outfit
+* save / download the finished look
+
+The clothes may use placeholders for now. Real portfolio garments will be added later.
+
+Make this mode playful and easy to understand.
+
+12. Games application
+
+Create one Games folder or Games window.
+
+Inside, include a functional playable:
+
+Minesweeper
+
+Use the recognizable classic Windows Minesweeper mechanics:
+
+* numbered cells
+* hidden mines
+* flags
+* timer
+* mine counter
+* pixel face button
+* face changes when playing, winning or losing
+* clicking a mine causes the game to end
+
+Use a pastel Windows 98 visual skin, but do not change the classic mechanics.
+
+Do not add Memory or Bubble Pop at this stage.
+
+13. Preserve existing narrative details
+
+Do not remove or rewrite:
+
+* Recycle Bin / Deleted Files
+* Ideas that didn’t make the cut
+* Some ideas are just practice
+* the rejected file names
+* About Inés OS 98
+* Messenger contact window
+* Media Player
+* the pink cursor
+
+These are permanent core elements.
+
+14. Do not add portfolio content yet
+
+Do not populate:
+
+* About Me
+* Collections
+* Garments
+* Material Lab
+* Editorial
+* Moodboards
+* CV
+* Translation Hub
+* Fashion Production
+
+Only create or preserve their structure and placeholder windows.
+
+First complete this entire operating-system stage and fix all bugs.

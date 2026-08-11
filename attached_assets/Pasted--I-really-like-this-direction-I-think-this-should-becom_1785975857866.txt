@@ -1,0 +1,96 @@
+
+I really like this direction. I think this should become the final structure for every collection.
+
+Please update all collections with this structure:
+
+* Overview
+* Inspiration / Concept
+* Design Process
+* Development
+* Final Garments
+* Editorial
+
+Overview
+
+Keep this page.
+
+This is the landing page of the collection.
+It should include:
+
+* project title
+* year
+* one cover image
+* a short project description
+
+This page introduces the collection before exploring it.
+
+Inspiration / Concept
+
+Keep this section.
+It should contain references, inspiration images, concept development, colour palette and research.
+
+Design Process
+
+Replace Sketches with Design Process.
+
+In Spanish this folder should be called Bitácora.
+
+This section represents my working notebook and creative process.
+It can include:
+
+* sketches
+* notebook pages
+* annotations
+* experiments
+* material tests
+* technical ideas
+* anything related to the creative process.
+
+Development
+
+Keep this section.
+It should show construction, fitting, prototypes, sewing process and progress images.
+
+Final Garments
+
+Keep this section.
+Only final garments and finished project photographs should appear here.
+
+Editorial
+
+Do not create another Editorial page.
+
+This folder should work as a Windows shortcut.
+
+Double-clicking Editorial should immediately open the existing Editorial application and automatically navigate to the editorial for that specific collection.
+
+Example:
+
+* J-Hope → Editorial → opens the J-Hope Editorial.
+* Tango → Editorial → opens the Tango Editorial.
+
+Language switching
+
+Everything must change with the language button.
+
+Spanish:
+
+* Vista general
+* Inspiración / Concepto
+* Bitácora
+* Desarrollo
+* Prendas Finales
+* Editorial
+
+English:
+
+* Overview
+* Inspiration / Concept
+* Design Process
+* Development
+* Final Garments
+* Editorial
+
+The goal is for the collections to feel like browsing a real designer’s archive on a Windows 98 computer, not reading a modern website. Most sections should be image-focused, with very little text except on the Overview page.
+
+Creo que con esta estructura ya encontraste una identidad muy fuerte para esa parte del portfolio. Se siente como un archivo profesional, pero con el encanto del Windows 98 que estás buscando.

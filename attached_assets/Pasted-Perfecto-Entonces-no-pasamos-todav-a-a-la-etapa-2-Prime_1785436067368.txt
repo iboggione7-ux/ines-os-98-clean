@@ -1,0 +1,169 @@
+Perfecto. Entonces no pasamos todavía a la etapa 2. Primero le mandamos una Etapa 1.5 de correcciones, sin cambiar la estética que ya quedó hermosa.
+
+Mandale esto exacto:
+
+⸻
+
+ETAPA 1.5 — FINAL DESKTOP POLISH
+
+Continue from the current project. Do not redesign the visual style, colors, wallpaper, cursor, Messenger, Media Player, or window system. Keep the current pastel Windows 98 aesthetic exactly as it is.
+
+Now polish and complete the desktop interface.
+
+1. Replace all desktop icons
+
+Replace the repeated folder icons with different Windows 98 style pixel-art icons.
+
+Every desktop shortcut should have a unique icon.
+
+Use distinct icons for:
+
+* About Me
+* Collections
+* Garments
+* Material Lab
+* Editorial
+* Sketchbook
+* Moodboards
+* CV
+* Contact
+* Recycle Bin
+* Paint
+* Games
+
+The icons do not need to be literal, but they must all look different, cohesive, pastel, pixel-art, and inspired by Windows 95/98.
+
+Do not use the same folder icon repeatedly.
+
+2. Fix the language switch completely
+
+The English / Español selector must translate the entire operating system instantly, without reloading.
+
+Translate:
+
+* Start / Inicio
+* File / Archivo
+* Edit / Editar
+* View / Ver
+* Help / Ayuda
+* About Me / Sobre mí
+* Collections / Colecciones
+* Garments / Prendas
+* Material Lab / Laboratorio de Materiales
+* Editorial
+* Sketchbook / Cuaderno de bocetos
+* Moodboards / Tableros de inspiración
+* Contact / Contacto
+* Recycle Bin / Papelera
+* My Pictures / Mis imágenes
+* New Window / Nueva ventana
+* Close / Cerrar
+* Properties / Propiedades
+* Select All / Seleccionar todo
+* Copy / Copiar
+* Paste / Pegar
+* Preferences / Preferencias
+* Arrange Icons / Organizar iconos
+* Refresh / Actualizar
+* Details / Detalles
+* List / Lista
+* Help Topics / Temas de ayuda
+* Shutdown / Apagar
+* all Start Menu labels
+* all dialog labels
+* all window titles
+* all taskbar labels
+* all tooltips
+
+Messenger and Media Player may keep their names.
+
+3. Complete the top menu bar
+
+Add a permanent top menu bar to the desktop interface with:
+
+* File
+* Edit
+* View
+* Help
+
+Every item must open a working dropdown menu.
+
+Every visible menu option must perform an action, open a dialog, or show a Windows 98 style message.
+
+Do not include decorative menu items that do nothing.
+
+4. Improve the taskbar buttons
+
+Replace the large text-only taskbar buttons with compact buttons that include application icons.
+
+Use icons for:
+
+* Messenger
+* Media Player
+* About Me
+* any other open window
+
+The button may include a short title next to the icon, but the icon must be clearly visible.
+
+For Media Player, use a pixel-art CD icon.
+
+5. Add Paint
+
+Create a functional Windows 98 inspired Paint application.
+
+It must allow visitors to:
+
+* draw with the cursor
+* choose a few pastel colors
+* erase
+* clear the canvas
+* change brush size
+* save the drawing locally or download it as an image
+
+Keep it playful and simple.
+
+6. Add playable games
+
+Create a Games window with playable retro mini-games.
+
+Include:
+
+* Minesweeper
+* a matching game using cute pixel faces
+* a bubble-popping game using small pixel bombs or bubbles
+
+The games must actually be playable, not static illustrations.
+
+Keep them simple, lightweight, and consistent with the Windows 98 pastel aesthetic.
+
+7. Keep current features unchanged
+
+Do not remove or redesign:
+
+* the light blue desktop
+* the pink loading screen
+* the pink cursor
+* Messenger
+* Media Player
+* draggable windows
+* minimize, maximize and close controls
+* the taskbar
+* the current pastel palette
+
+First fix and complete this stage before adding portfolio content.
+
+⸻
+
+Esta etapa incluye exactamente lo que pediste:
+
+* íconos todos distintos,
+* traducción completa,
+* barra superior funcional,
+* Paint,
+* juegos jugables,
+* caritas,
+* bombitas,
+* CD en la barra,
+* sin cambiar los colores ni lo que ya quedó bien.
+
+Cuando termine, mandame capturas y probamos una por una las funciones antes de avanzar.

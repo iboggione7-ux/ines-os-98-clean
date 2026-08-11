@@ -1,0 +1,28 @@
+{
+  "id": "morfologia",
+  "emoji": "🪸",
+  "year": 2023,
+  "nameEs": "Morfología",
+  "nameEn": "Morfología",
+  "typeEs": "Fotografía editorial · Proyecto universitario",
+  "typeEn": "Editorial Photography · University project",
+  "descEs": "Exploración de la forma orgánica a través de módulos de fieltro construidos manualmente. La pieza interviene el cuerpo como si fuera una extensión de él, evocando estructuras naturales como algas, escamas o plumas.",
+  "descEn": "Exploration of organic form through hand-constructed felt modules. The piece intervenes the body as if it were an extension of it, evoking natural structures such as algae, scales or feathers.",
+  "heroImage": "/projects/morfologia/pose-5.jpg",
+  "heroPosition": "center center",
+  "gallery": [
+    { "src": "/projects/morfologia/pose-1.jpg", "captionEs": "Lateral", "captionEn": "Side" },
+    { "src": "/projects/morfologia/pose-2.jpg", "captionEs": "Frente", "captionEn": "Front" },
+    { "src": "/projects/morfologia/pose-3.jpg", "captionEs": "Detalle", "captionEn": "Detail" },
+    { "src": "/projects/morfologia/pose-4.jpg", "captionEs": "Acción", "captionEn": "Action" },
+    { "src": "/projects/morfologia/pose-5.jpg", "captionEs": "Lateral — de pie", "captionEn": "Side — standing" },
+    { "src": "/projects/morfologia/video-frame.jpg", "captionEs": "Video — fotograma", "captionEn": "Video — frame" }
+  ],
+  "credits": [
+    { "labelEs": "Diseñadoras",  "labelEn": "Designers",    "value": "Inés María Boggione, Gianna Gialdroni, Martina Herrera" },
+    { "labelEs": "Fotografía",   "labelEn": "Photography",  "value": "Inés María Boggione, Martina Herrera" },
+    { "labelEs": "Modelo",       "labelEn": "Model",        "value": "Gianna Gialdroni" },
+    { "labelEs": "Año",          "labelEn": "Year",         "value": "2023" },
+    { "labelEs": "Tipo",         "labelEn": "Type",         "useProjectType": true }
+  ]
+}

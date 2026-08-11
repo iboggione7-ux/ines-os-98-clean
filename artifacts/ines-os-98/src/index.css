@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@400;500&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* LIGHT MODE - Feminine Pink Palette */
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  /* Desktop & OS Chrome — soft pastel palette */
+  --desktop-bg: 270 45% 86%; /* #A8C8E8 - light cornflower blue */
+  --window-title-start: 325 62% 62%; /* #C4A0D8 - soft lilac */
+  --window-title-end: 285 42% 64%; /* #D8AACC - rose-lilac */
+  --taskbar-bg: 325 45% 78%; /* #D8C0E8 - lavender */
+  --start-button: 320 58% 68%; /* #C090C8 - soft mauve */
+  
+  /* Editorial Content Colors */
+  --background: 0 0% 98%; /* warm cream for window interiors */
+  --foreground: 0 0% 10%; /* #1A1A1A - near-black text */
+  
+  --border: 280 8% 68%; /* soft pink-gray borders */
+  --input: 345 20% 80%;
+  --ring: 345 38% 56%;
+
+  --card: 0 0% 100%; /* white */
+  --card-foreground: 0 0% 10%;
+  --card-border: 345 20% 90%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 345 20% 85%;
+
+  --primary: 325 55% 58%; /* deep mauve accent */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 300 28% 82%; /* soft pink */
+  --secondary-foreground: 0 0% 10%;
+
+  --muted: 345 30% 95%;
+  --muted-foreground: 0 0% 40%;
+
+  --accent: 335 70% 68%; /* rose */
+  --accent-foreground: 0 0% 10%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  --chart-1: 345 67% 75%;
+  --chart-2: 345 38% 56%;
+  --chart-3: 345 67% 84%;
+  --chart-4: 350 100% 97%;
+  --chart-5: 0 0% 40%;
+
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 0 0% 10%;
+  --sidebar-border: 345 20% 85%;
+  --sidebar-primary: 345 38% 56%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 345 67% 84%;
+  --sidebar-accent-foreground: 0 0% 10%;
+  --sidebar-ring: 345 38% 56%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --app-font-mono: 'Courier New', monospace;
+  --radius: 0rem; /* Win98 = no border radius */
+  
+  --shadow-2xs: 0px 0px 0px 0px transparent;
+  --shadow-xs: 0px 0px 0px 0px transparent;
+  --shadow-sm: 0px 0px 0px 0px transparent;
+  --shadow: 0px 0px 0px 0px transparent;
+  --shadow-md: 0px 0px 0px 0px transparent;
+  --shadow-lg: 0px 0px 0px 0px transparent;
+  --shadow-xl: 0px 0px 0px 0px transparent;
+  --shadow-2xl: 0px 0px 0px 0px transparent;
+  
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* ─── OS Chrome ─ change these to retheme the whole interface ─────────────
+     Desktop, taskbar, title bars, start button, windows, menus — all driven
+     from the variables below. Nothing else needs touching.                   */
+  --os-desktop-bg: #A888CC;           /* desktop wallpaper colour — saturated lilac */
+  --os-titlebar-start: #CC4E8C;       /* title-bar gradient: left edge — deep rose-pink */
+  --os-titlebar-mid1:  #E07AAE;       /* title-bar gradient: centre-left — mid pink */
+  --os-titlebar-mid2:  #EC9EC6;       /* title-bar gradient: centre-right — light pink */
+  --os-titlebar-end:   #D45E98;       /* title-bar gradient: right edge — deep pink */
+  --os-taskbar-bg: #C8B8D0;           /* taskbar + top menu-bar — soft gray-lilac */
+  --os-start-btn: #E06090;            /* Start button fill — pink */
+  --os-start-btn-border-dark: #902850;
+  --os-start-btn-inner-dark:  #6A1838;
+  --os-start-btn-inner-light: #FFAAD0;
+  --os-window-frame: #D4D0C8;         /* window body background — Win98 gray */
+  --os-popup-bg: #D4D0C8;             /* dialogs + Start Menu panel — Win98 gray */
+  --os-menu-bg: #D4D0C8;              /* dropdown menu background — Win98 gray */
+  --os-tray-bg: #B8A8C4;              /* system-tray background — gray-lilac */
+  --os-bevel-light: #FFFFFF;          /* Win98 bevel highlight */
+  --os-bevel-dark:  #808080;          /* Win98 bevel shadow — authentic gray */
+  --os-bevel-shadow: #404040;         /* inset deep-shadow — authentic dark gray */
+  --os-bevel-inner-light: #DFDFDF;    /* window outer inset highlight — light gray */
+  --os-ctrl-btn-bg: #C0C0C0;          /* min/max/close button fill — Win98 gray */
+  --os-ctrl-btn-highlight: #DFDFDF;   /* inset ctrl-button highlight — light gray */
+  --os-win-btn-bg:     #C4B4CC;       /* taskbar window-button normal — gray-lilac */
+  --os-win-btn-active: #D8C8E0;       /* taskbar window-button pressed */
+  --os-win-btn-border-dark: #907890;  /* taskbar window-button dark border */
+  --os-accent: #CC4888;               /* menu hover, sidebar, selections — pink */
+  --os-separator: #A09098;            /* thin divider lines */
+  --os-separator-alt: #B8A8BC;        /* alternate divider (inside menus) */
+  --os-text: #1A1A1A;                 /* general text */
+  --os-text-title: #FFFFFF;           /* title-bar text */
+  --os-text-brand: #8A2060;           /* "INÉS OS 98" label colour — deep rose */
+  /* ──────────────────────────────────────────────────────────────────────── */
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) /
+      alpha
+  );
+
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+}
+
+.dark {
+  --button-outline: rgba(255, 255, 255, 0.1);
+  --badge-outline: rgba(255, 255, 255, 0.05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.09);
+
+  --background: 0 0% 10%;
+  --foreground: 0 0% 98%;
+  --border: 345 20% 20%;
+  --card: 0 0% 12%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 345 20% 18%;
+  --sidebar: 0 0% 12%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-border: 345 20% 20%;
+  --sidebar-primary: 345 38% 56%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 345 67% 30%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-ring: 345 38% 56%;
+  --popover: 0 0% 12%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 345 20% 20%;
+  --primary: 345 38% 56%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 345 20% 20%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 345 20% 15%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 345 67% 30%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 345 20% 25%;
+  --ring: 345 38% 56%;
+  --chart-1: 345 67% 75%;
+  --chart-2: 345 38% 56%;
+  --chart-3: 345 67% 30%;
+  --chart-4: 350 100% 20%;
+  --chart-5: 0 0% 60%;
+
+  --shadow-2xs: 0px 0px 0px 0px transparent;
+  --shadow-xs: 0px 0px 0px 0px transparent;
+  --shadow-sm: 0px 0px 0px 0px transparent;
+  --shadow: 0px 0px 0px 0px transparent;
+  --shadow-md: 0px 0px 0px 0px transparent;
+  --shadow-lg: 0px 0px 0px 0px transparent;
+  --shadow-xl: 0px 0px 0px 0px transparent;
+  --shadow-2xl: 0px 0px 0px 0px transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28' viewBox='0 0 20 28'%3E%3Cpath d='M2 1L2 21L6 17L10 26L13 24L9 15L16 15Z' fill='%231A1A1A'/%3E%3Cpath d='M3 3L3 19L6 16L10 24L12 23L8 14L14 14Z' fill='%23F4A0C4'/%3E%3Cpath d='M4 5L4 12L6 10Z' fill='%23FFD0E8'/%3E%3C/svg%3E") 2 1, default !important;
+  }
+
+  a, button, [role="button"], label, select, summary {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28' viewBox='0 0 20 28'%3E%3Cpath d='M2 1L2 21L6 17L10 26L13 24L9 15L16 15Z' fill='%231A1A1A'/%3E%3Cpath d='M3 3L3 19L6 16L10 24L12 23L8 14L14 14Z' fill='%23F4A0C4'/%3E%3Cpath d='M4 5L4 12L6 10Z' fill='%23FFD0E8'/%3E%3C/svg%3E") 2 1, pointer !important;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    overflow: hidden;
+  }
+}
+
+/* Win98 Bevel Effect */
+.bevel-raised {
+  border-top: 2px solid rgba(255, 255, 255, 0.9);
+  border-left: 2px solid rgba(255, 255, 255, 0.9);
+  border-right: 2px solid rgba(0, 0, 0, 0.25);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+}
+
+.bevel-pressed {
+  border-top: 2px solid rgba(0, 0, 0, 0.25);
+  border-left: 2px solid rgba(0, 0, 0, 0.25);
+  border-right: 2px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.bevel-window {
+  border: 2px solid;
+  border-color: rgba(255, 255, 255, 0.9) rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0.25) rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Desktop texture overlay */
+.desktop-texture::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Loading bar animation */
+@keyframes progress-bar {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.progress-bar-animate {
+  animation: progress-bar 2s ease-out forwards;
+}
+
+/* Music playing indicator */
+@keyframes music-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.music-playing {
+  animation: music-pulse 1.5s ease-in-out infinite;
+}
+
+@layer utilities {
+  input[type='search']::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  .no-default-hover-elevate {
+  }
+
+  .no-default-active-elevate {
+  }
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}

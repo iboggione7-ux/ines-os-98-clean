@@ -1,0 +1,42 @@
+{
+  "id": "reverdeser",
+  "emoji": "🌿",
+  "year": 2024,
+  "nameEs": "Reverdeser",
+  "nameEn": "Reverdeser",
+  "typeEs": "Fotografía editorial · Colección colaborativa",
+  "typeEn": "Editorial Photography · Collaborative collection",
+  "descEs": "Colección colaborativa realizada con denim reciclado que reflexiona sobre el impacto ambiental de la industria cárnica. Las prendas combinan resina, retazos textiles y construcción artesanal para hablar de ciclos, residuos y lo que elegimos desechar.",
+  "descEn": "Collaborative collection made from recycled denim that reflects on the environmental impact of the meat industry. The garments combine resin, textile offcuts and handcrafted construction to speak of cycles, waste and what we choose to discard.",
+  "heroImage": "/projects/reverdeser/hero.jpg",
+  "heroPosition": "center top",
+  "gallery": [
+    { "src": "/projects/reverdeser/lineup.jpg",         "captionEs": "Alineación",              "captionEn": "Lineup" },
+    { "src": "/projects/reverdeser/group-portrait.jpg", "captionEs": "Retrato grupal",         "captionEn": "Group portrait" },
+    { "src": "/projects/reverdeser/outdoor-group.jpg",  "captionEs": "Editorial — naturaleza",  "captionEn": "Editorial — nature" },
+    { "src": "/projects/reverdeser/outdoor-1.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-3.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-4.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-5.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-6.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-7.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-8.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-9.jpg",      "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-10.jpg",     "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-11.jpg",     "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-12.jpg",     "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/outdoor-13.jpg",     "captionEs": "Editorial — exterior",    "captionEn": "Editorial — outdoor" },
+    { "src": "/projects/reverdeser/portrait-close.jpg", "captionEs": "Retrato — detalle",       "captionEn": "Portrait — detail" },
+    { "src": "/projects/reverdeser/earth-skirt.jpg",    "captionEs": "Falda tierra",            "captionEn": "Earth skirt" },
+    { "src": "/projects/reverdeser/blue-ruffles.jpg",   "captionEs": "Volados azules",     "captionEn": "Blue ruffles" },
+    { "src": "/projects/reverdeser/resin-dress.jpg",    "captionEs": "Vestido resina",     "captionEn": "Resin dress" },
+    { "src": "/projects/reverdeser/heart-closeup.jpg",  "captionEs": "Detalle corazón",    "captionEn": "Heart detail" }
+  ],
+  "credits": [
+    { "labelEs": "Diseñadores",  "labelEn": "Designers",    "value": "Inés María Boggione, Facundo Ceron, Julieta Gaitan, Gianna Gialdroni, Renata Grognoletti, Martina Herrera" },
+    { "labelEs": "Fotografía",   "labelEn": "Photography",  "value": "Facundo Ceron" },
+    { "labelEs": "Modelos",      "labelEn": "Models",       "value": "Franca Bocelli, Sofía Dealbera, Azul Gimenez, Florencia Lastra, Paula Ponce, Avril Silva" },
+    { "labelEs": "Año",          "labelEn": "Year",         "value": "2024" },
+    { "labelEs": "Tipo",         "labelEn": "Type",         "useProjectType": true }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "jhope",
+  "emoji": "🌟",
+  "year": 2024,
+  "nameEs": "Resurgence of Hope",
+  "nameEn": "Resurgence of Hope",
+  "typeEs": "Alta Costura · Proyecto universitario",
+  "typeEn": "Haute Couture · University project",
+  "descEs": "Resurgence of Hope es una colección de alta costura inspirada en la evolución artística de J-Hope (BTS) a través de sus álbumes Hope World, Jack in the Box y Hope on the Street. La colección explora el renacimiento, la esperanza y la identidad a través de prendas oversize, bordados artesanales y detalles de alta costura, combinando moda, música y narrativa visual.",
+  "descEn": "Resurgence of Hope is a haute couture collection inspired by J-Hope's (BTS) artistic evolution across his albums Hope World, Jack in the Box and Hope on the Street. The collection explores rebirth, hope and identity through oversized garments, handcrafted embroidery and couture details, blending fashion, music and visual storytelling.",
+  "heroImage": "/collections/jhope/garments/look-01.jpg",
+  "heroPosition": "center top",
+  "gallery": [
+    { "src": "/collections/jhope/garments/look-01.jpg", "captionEs": "Look 1 — Hope World", "captionEn": "Look 1 — Hope World" },
+    { "src": "/collections/jhope/garments/look-02.jpg", "captionEs": "Look 2 — Hope World", "captionEn": "Look 2 — Hope World" },
+    { "src": "/collections/jhope/garments/look-03.jpg", "captionEs": "Look 3 — Jack in the Box", "captionEn": "Look 3 — Jack in the Box" },
+    { "src": "/collections/jhope/garments/look-04.jpg", "captionEs": "Look 4 — Jack in the Box", "captionEn": "Look 4 — Jack in the Box" },
+    { "src": "/collections/jhope/garments/look-05.jpg", "captionEs": "Look 5 — Hope on the Street", "captionEn": "Look 5 — Hope on the Street" },
+    { "src": "/collections/jhope/garments/look-06.jpg", "captionEs": "Look 6 — Hope on the Street", "captionEn": "Look 6 — Hope on the Street" },
+    { "src": "/collections/jhope/garments/look-07.jpg", "captionEs": "Look 7 — Resurgence", "captionEn": "Look 7 — Resurgence" }
+  ],
+  "credits": [
+    { "labelEs": "Diseño", "labelEn": "Design", "value": "Inés María Boggione" },
+    { "labelEs": "Año",    "labelEn": "Year",   "value": "2024" },
+    { "labelEs": "Tipo",   "labelEn": "Type",   "useProjectType": true }
+  ]
+}

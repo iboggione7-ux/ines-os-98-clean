@@ -1,0 +1,47 @@
+Me gusta más esta idea. Además no duplica lo que ya existe en Collections. Yo le mandaría esto al agent:
+
+⸻
+
+I’d like to redesign the Looks section.
+
+Instead of folders or another image gallery, I’d like it to look like a collection of Polaroid photos scattered neatly on the page, as if they were fashion snapshots.
+
+Requirements:
+
+* Remove the current folder/gallery layout.
+* Display all looks directly in the main window as Polaroids.
+* Each Polaroid should contain one look only.
+* Under each Polaroid, show only a short title (no descriptions, no metadata, no project information).
+* Double-clicking a Polaroid should simply open the full-size image in the existing image viewer/lightbox.
+* Don’t add extra information because all project details already exist in the Collections section.
+* Keep the aesthetic consistent with Windows 98 while making it feel like a designer’s photo archive.
+* Use slight variations in rotation (very subtle) to make it feel natural, but keep everything clean and organized.
+
+⸻
+
+For the Recycle Bin, I’d like it to become an archive of unfinished ideas instead of deleted files.
+
+Requirements:
+
+* Rename the window title to Unfinished Ideas (the desktop icon can still remain the Recycle Bin).
+* Inside, display the unfinished projects as discarded project files, sketches, or thumbnails rather than normal folders.
+* Each item opens a simple page showing one or a few images of the unfinished project.
+* No long descriptions—only the project name and, if needed, a short status such as:
+    * Work in Progress
+    * Abandoned
+    * Never Finished
+    * Prototype
+
+Current projects to include:
+
+* 🦋 Blue Butterfly Top
+* 🧶 Knitted Sweater
+* 🩳 Denim Shorts Prototype
+* 💜 Extra J-Hope Garment (never documented)
+* 🎸 Extra Tango Garment (never documented)
+
+At the top of the window, add a small note:
+
+Ideas are never really deleted. They’re just waiting for the right moment.
+
+Keep the overall feeling playful and nostalgic, like rediscovering forgotten creative ideas inside an old computer.

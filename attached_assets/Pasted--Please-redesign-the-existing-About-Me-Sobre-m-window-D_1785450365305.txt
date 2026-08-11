@@ -1,0 +1,91 @@
+
+Please redesign the existing “About Me / Sobre mí” window. Do not create a separate new section. Edit the window that already opens when I click the “About Me / Sobre mí” desktop icon.
+
+Make it look like a personal website opened inside a classic Windows 95/98 Internet Explorer–style browser window.
+
+Very important: everything must work in both English and Spanish. When the language changes, every title, menu, button, label and paragraph inside this window must also change language.
+
+Use this structure:
+
+Browser title
+
+* English: Inés's Homepage
+* Spanish: Página personal de Inés
+
+Main heading
+
+* English: Welcome to my world
+* Spanish: Bienvenidos a mi mundo
+
+Introduction in English
+
+Hi! I'm Inés María Boggione, a 27-year-old fashion designer and image consultant based in Córdoba, Argentina. I am currently completing a Bachelor's Degree in Design and developing projects that combine fashion, creativity, craftsmanship, communication, technology and sustainability.
+
+Introducción en español
+
+¡Hola! Soy Inés María Boggione, tengo 27 años y soy diseñadora de indumentaria y asesora de imagen. Vivo en Córdoba, Argentina, y actualmente estoy cursando la Licenciatura en Diseño. Desarrollo proyectos que combinan moda, creatividad, trabajo artesanal, comunicación, tecnología y sustentabilidad.
+
+Add the following sections:
+
+1. About me / Sobre mí
+    * Short personal biography.
+    * Mention that I am originally from Argentina and currently live in Córdoba.
+    * Mention that I am curious, creative and interested in learning new techniques.
+2. What I do / Lo que hago
+    * Fashion Design / Diseño de Indumentaria
+    * Image Consulting / Asesoramiento de Imagen
+    * Creative Communication / Comunicación Creativa
+    * Sustainable Design / Diseño Sustentable
+    * Textile experimentation, biomaterials and digital tools / Experimentación textil, biomateriales y herramientas digitales
+3. Currently / Actualmente
+    * Completing my Bachelor’s Degree in Design / Cursando la Licenciatura en Diseño
+    * Building this interactive portfolio / Desarrollando este portfolio interactivo
+    * Exploring sustainable materials and new creative technologies / Explorando materiales sustentables y nuevas tecnologías creativas
+4. Things I love / Cosas que me gustan
+    * Fashion
+    * Cats
+    * Art
+    * Music
+    * Travel
+    * Technology
+    * Sustainability
+5. Photo section
+    * Include one main portrait photo at the top.
+    * Include a small gallery with space for 6 personal images.
+    * Use placeholder images for now so I can replace them later.
+    * Keep all image frames consistent and visually balanced.
+6. Contact and social links / Contacto y redes
+    * Instagram
+    * LinkedIn
+    * Email
+    * Phone
+    * Portfolio
+
+Make every contact item clickable.
+
+It is okay if this information also exists in the Contact window. Here it should appear as a smaller personal profile section.
+
+Visual style:
+
+* Late-1990s personal homepage.
+* Classic Internet Explorer / Windows 98 browser appearance.
+* Keep the existing pink, lilac and gray color palette.
+* Use classic gray window controls and borders.
+* Use pink for the active title bar and selected details.
+* Avoid modern cards, rounded app-style components, gradients or modern minimalist UI.
+* Add small nostalgic details such as divider lines, tiny pixel icons, a visitor-counter style element or a simple “Last updated” line.
+
+Add:
+
+* English: Last updated: 2026
+* Spanish: Última actualización: 2026
+
+Keep the layout readable and professional, not childish or overloaded.
+
+Do not modify any other desktop icons, windows, taskbar behavior, colors or functionality.
+
+Before making changes, inspect how the existing “About Me / Sobre mí” window is currently implemented and edit that existing component only. After finishing, tell me exactly which files were changed and where I should replace the portrait and gallery images.
+
+Yo además le mandaría tu foto de perfil junto con ese mensaje y al final agregaría:
+
+Use the attached portrait as the main profile image. Do not alter my face, facial features, hair or appearance. Only crop and resize it to fit the design.

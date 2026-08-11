@@ -1,0 +1,82 @@
+I’d like to redesign the Sustainability page inside About Me.
+
+Please simplify it.
+
+This page should be an introduction to my philosophy, not another version of Material Lab.
+
+Keep
+
+* The short introduction about why sustainability is important in my work.
+* The “My Experiments” section.
+
+Remove completely
+
+Please delete these sections:
+
+* Compromisos
+* Recetas de laboratorio
+
+I don’t want progress bars or laboratory recipes in this page anymore.
+
+⸻
+
+My Experiments
+
+Keep this section but replace every placeholder with the real uploaded photos.
+
+Use the images I already uploaded.
+
+Do not leave placeholders.
+
+If you cannot access one of the uploaded images, tell me exactly which file is missing instead of showing an empty box.
+
+⸻
+
+Add a new section
+
+Designers & Material Innovation
+
+Create a notebook-style section with short “Did you know?” cards.
+
+Include:
+
+Stella McCartney
+
+One of the first luxury fashion houses investing heavily in biomaterials and alternatives to animal leather. Her collaborations with material innovation companies helped bring biomaterials into mainstream fashion.
+
+Milagros Pereda (Argentina)
+
+Argentine designer researching experimental textiles and innovative materials while combining craftsmanship with contemporary fashion.
+
+Iris van Herpen
+
+Known for merging haute couture with science, digital fabrication, biology and material experimentation, pushing fashion beyond traditional textiles.
+
+Finish with a sentence like:
+
+These are only a few examples. Around the world, designers, scientists and laboratories are redefining what fashion materials can become.
+
+⸻
+
+Very important
+
+This Sustainability page should feel:
+
+* visual
+* inspiring
+* easy to read
+* minimal
+
+Material Lab already contains the detailed research.
+
+Sustainability should simply introduce my interest in this field.
+
+⸻
+
+Images
+
+Please make sure every uploaded image is actually imported into the project.
+
+Do not keep placeholder boxes.
+
+If an uploaded file cannot be accessed, stop and tell me exactly which image is missing instead of leaving an empty placeholder.

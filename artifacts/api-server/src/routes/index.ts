@@ -1,0 +1,40 @@
+import { Router, type IRouter } from "express";
+import healthRouter from "./health";
+import authRouter from "./auth";
+import storageRouter from "./storage";
+import catsRouter from "./cats";
+import editorialRouter from "./editorial";
+import musicRouter from "./music";
+import contactRouter from "./contact";
+import technicalSheetsRouter from "./technical-sheets";
+import sustainabilityRouter from "./sustainability";
+import cvRouter from "./cv";
+import materialLabRouter from "./material-lab";
+import aboutRouter from "./about";
+import messengerRouter from "./messenger";
+import favoritesRouter from "./favorites";
+import sketchbookRouter from "./sketchbook";
+import collectionsRouter from "./collections";
+import finalProjectsRouter from "./final-projects";
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use(authRouter);
+router.use(storageRouter);
+router.use(catsRouter);
+router.use(editorialRouter);
+router.use(musicRouter);
+router.use(contactRouter);
+router.use(technicalSheetsRouter);
+router.use(sustainabilityRouter);
+router.use(cvRouter);
+router.use(materialLabRouter);
+router.use(aboutRouter);
+router.use(messengerRouter);
+router.use(favoritesRouter);
+router.use(sketchbookRouter);
+router.use(collectionsRouter);
+router.use(finalProjectsRouter);
+
+export default router;

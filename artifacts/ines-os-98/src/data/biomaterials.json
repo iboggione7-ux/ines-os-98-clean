@@ -1,0 +1,52 @@
+{
+  "id": "biomaterials",
+  "emoji": "🌿",
+  "year": "2024 – presente",
+  "yearEn": "2024 – present",
+  "nameEs": "Biomateriales",
+  "nameEn": "Biomaterials",
+  "typeEs": "Investigación de materiales · Proyecto universitario",
+  "typeEn": "Materials Research · University project",
+  "descEs": "Investigación y experimentación con biomateriales aplicados al diseño textil. Este proyecto reúne distintas pruebas de bioplásticos, biohilos e impresión 3D, explorando materiales renovables, pigmentos naturales y nuevas posibilidades para el diseño sostenible. Cada etapa del proceso —del cultivo al secado, del tinte al resultado final— queda documentada como parte de la práctica.",
+  "descEn": "Research and experimentation with biomaterials applied to textile design. This project brings together tests with bioplastics, bio-threads and 3D printing, exploring renewable materials, natural pigments and new possibilities for sustainable design. Each stage of the process — from cultivation to drying, from dyeing to final result — is documented as part of the practice.",
+  "heroImage": "/projects/biomaterials/hero.jpg",
+  "heroPosition": "center 30%",
+  "gallery": [
+    {
+      "src": "/projects/biomaterials/bioplastic-bath.jpg",
+      "captionEs": "Baño de bioplástico — la mezcla cruda se sumerge para iniciar el curado y darle forma a la lámina.",
+      "captionEn": "Bioplastic bath — the raw mixture is submerged to begin curing and shaping the sheet."
+    },
+    {
+      "src": "/projects/biomaterials/threads-dyeing.jpg",
+      "captionEs": "Teñido de biohilos — pigmentos naturales se fijan sobre los hilos para explorar el potencial cromático de materias orgánicas.",
+      "captionEn": "Bio-thread dyeing — natural pigments are fixed onto the threads, exploring the colour potential of organic matter."
+    },
+    {
+      "src": "/projects/biomaterials/bioplastic-drying.jpg",
+      "captionEs": "Secado de bioplástico — las láminas recién moldeadas se extienden para secar, revelando su textura translúcida y delicada.",
+      "captionEn": "Bioplastic drying — freshly cast sheets are laid flat to dry, revealing their translucent, skin-like texture."
+    },
+    {
+      "src": "/projects/biomaterials/alginate-threads.jpg",
+      "captionEs": "Hilos de alginato — filamentos obtenidos de este polímero derivado de algas se prueban en flexibilidad y resistencia.",
+      "captionEn": "Alginate threads — filaments spun from this seaweed-derived polymer are tested for flexibility and tensile strength."
+    },
+    {
+      "src": "/projects/biomaterials/pigment-sources.jpg",
+      "captionEs": "Fuentes de pigmentos naturales — plantas, minerales y materia orgánica se recopilan y preparan como tintes para los materiales.",
+      "captionEn": "Natural pigment sources — plants, minerals and organic matter are gathered and prepared as dyes for the materials."
+    },
+    {
+      "src": "/projects/biomaterials/printed-samples.jpg",
+      "captionEs": "Muestras impresas en 3D — filamentos de base biológica se imprimen en distintas configuraciones para evaluar su comportamiento textil.",
+      "captionEn": "Printed samples — bio-based filaments are 3D-printed in different configurations to evaluate their textile behaviour."
+    }
+  ],
+  "credits": [
+    { "labelEs": "Diseño de intervención", "labelEn": "Design & intervention", "value": "Inés María Boggione" },
+    { "labelEs": "Fotografía",              "labelEn": "Photography",            "value": "Inés María Boggione" },
+    { "labelEs": "Año",                     "labelEn": "Year",                   "value": "2024 – presente", "valueEs": "2024 – presente", "valueEn": "2024 – present" },
+    { "labelEs": "Tipo",                    "labelEn": "Type",                   "useProjectType": true }
+  ]
+}

@@ -1,0 +1,131 @@
+We’re going to finish the remaining Fashion → Projects pages. Please keep exactly the same layout, spacing, typography, cards and overall visual style as Butterfly Top and Sostené la Mirada.
+
+1. Hearts Vest
+
+When the website is in Spanish, the project title must be:
+
+Chaleco de Corazones
+
+(not “Hearts Vest”).
+
+When the website is in English, keep:
+
+Hearts Vest
+
+Year: 2023
+
+Label:
+
+Proyecto personal / Personal project
+
+Spanish description
+
+Un chaleco de denim intervenido mediante corazones bordados a mano. Cada corazón fue construido individualmente como una pieza textil acolchada, explorando el color, la repetición y el trabajo manual para transformar una prenda cotidiana en una pieza única.
+
+Translate naturally into English.
+
+Técnicas
+
+* Bordado a mano
+* Trabajo sobre denim
+* Aplicación de canutillos
+* Confección a máquina
+
+Materiales
+
+* Denim
+* Hilo de bordado
+* Canutillos
+* Vellón siliconado
+* Hilo de coser
+
+Please translate all techniques and materials correctly into English.
+
+Use 6 gallery placeholders, exactly like the other projects.
+
+⸻
+
+2. Biomateriales
+
+When the website is in Spanish, the title must be:
+
+Biomateriales
+
+(not “Biomaterials”).
+
+When the website is in English, use:
+
+Biomaterials
+
+Year: 2024 - today
+
+Spanish description
+
+Investigación y experimentación con biomateriales aplicados al diseño textil. Este proyecto reúne distintas pruebas de bioplásticos, biohilos e impresión 3D, explorando materiales renovables, pigmentos naturales y nuevas posibilidades para el diseño sostenible.
+
+Translate naturally into English.
+
+Técnicas
+
+* Cultivo de biomateriales
+* Biohilos
+* Impresión 3D
+* Teñido con pigmentos naturales
+* Experimentación textil
+
+Materiales
+
+* Agar
+* Alginato
+* Cloruro de calcio
+* Glicerina
+* Pigmentos naturales
+
+Translate everything correctly.
+
+Use 6 gallery placeholders.
+
+⸻
+
+3. Reverdeser
+
+Keep the project name Reverdeser in both languages.
+
+Year: 2024
+
+Spanish description
+
+Reverdeser es una colección colaborativa desarrollada a partir de denim reciclado. La propuesta reflexiona sobre el impacto de la industria cárnica, mostrando cómo el consumo de carne contribuye tanto a la deforestación como a la escasez de agua, dos problemáticas profundamente conectadas. La colección busca traducir esa relación en prendas que invitan a repensar nuestros hábitos de consumo y el vínculo entre moda, medio ambiente y sociedad.
+
+Translate naturally into English.
+
+Important: This project is NOT about biomaterials.
+
+Técnicas
+
+* Upcycling de denim
+* Confección a máquina
+* Trabajo con resina
+* Aplicación de descartes textiles
+* Construcción de colección
+
+Materiales
+
+* Denim reciclado
+* Resina
+* Descartes textiles
+* Gasa
+
+Translate everything correctly.
+
+Use 6 gallery placeholders.
+
+⸻
+
+General requirements
+
+* Keep the exact same visual style as the previous project pages.
+* When Spanish is selected, all titles must appear in Spanish.
+* When English is selected, titles must switch to English where appropriate.
+* Do not change the layout.
+* Leave six image placeholders for each project; I’ll upload the photos afterward.

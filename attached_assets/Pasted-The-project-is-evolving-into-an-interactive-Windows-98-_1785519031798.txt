@@ -1,0 +1,124 @@
+The project is evolving into an interactive Windows 98 personal computer. Please keep this style for every future page.
+
+General vision
+
+I don’t want static pages.
+
+I want visitors to feel like they are exploring my own Windows 98 computer and browsing the Internet in the late 90s.
+
+Everything should feel playful, nostalgic and full of little discoveries.
+
+⸻
+
+Windows behavior
+
+Keep opening every category in its own window.
+
+This is closer to the real Windows 98 experience than using browser tabs.
+
+Each new window should also create its own taskbar button.
+
+⸻
+
+Interactive details
+
+Please start adding tiny pixel-art animations throughout the portfolio.
+
+Nothing distracting—just subtle details that make the computer feel alive.
+
+Examples:
+
+• Small pixel hearts slowly floating around the About Me page.
+• Tiny sparkles appearing randomly.
+• Cute stickers slightly moving.
+• Little hover animations.
+• Small pixel decorations.
+
+Use a nostalgic late-90s aesthetic.
+
+⸻
+
+Every section should feel different
+
+Each category should become its own little website.
+
+Fashion
+
+* Moodboards
+* Couture inspiration
+* Editorials
+* Projects
+* Cute sewing stickers
+
+Cats
+
+* Cat Sitting
+* My own cats
+* Rescue stories
+* Tiny paw prints walking across the page
+* Small cats hiding behind windows
+
+Art
+
+* Artists that inspire me
+* Museum aesthetic
+* Paint splashes
+* Pixel stars
+
+Music
+
+* CDs rotating slowly
+* Cassette tapes
+* Animated equalizer
+* My favorite albums and songs
+
+Travel
+
+* Polaroid photographs
+* Passport stamps
+* Small airplane occasionally flying across the page
+* Maps
+
+Technology
+
+* Retro computer lab
+* 3D printing
+* AI
+* Digital fashion
+* Pixel cursors
+
+Sustainability
+
+* Biomaterials
+* Recipes
+* Laboratory notebook
+* Leaves gently moving
+* Organic textures
+
+⸻
+
+Navigation
+
+Every page should allow opening even more windows.
+
+For example:
+
+Fashion → Dior → Collection → Image Viewer
+
+Travel → Italy → Florence → Photo Album
+
+Music → Album → Song → CD Player
+
+The portfolio should feel like exploring a real computer instead of reading one webpage.
+
+⸻
+
+Animations
+
+Please keep all animations lightweight and nostalgic.
+
+No modern flashy effects.
+
+Everything should look like it could have existed in 1998.
+
+Use tiny pixel GIFs inspired by classic GeoCities and Windows 98 websites, but keep the design elegant and not overloaded.

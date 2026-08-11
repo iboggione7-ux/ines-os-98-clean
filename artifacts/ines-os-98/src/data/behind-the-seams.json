@@ -1,0 +1,29 @@
+{
+  "id": "behind-the-seams",
+  "emoji": "🪡",
+  "year": "2023–2026",
+  "nameEs": "Detrás de las Costuras",
+  "nameEn": "Behind the Seams",
+  "typeEs": "Fotografía documental",
+  "typeEn": "Documentary Photography",
+  "descEs": "Momentos que normalmente quedan detrás del resultado final. El proceso, las manos, la mesa de trabajo, el desorden ordenado de crear. Una mirada íntima al estudio.",
+  "descEn": "Moments that usually stay behind the final result. The process, the hands, the work table, the ordered mess of making. An intimate look at the studio.",
+  "heroImage": "/gallery/behind-the-seams/photo-01.jpg",
+  "heroPosition": "center center",
+  "gallery": [
+    { "src": "/gallery/behind-the-seams/photo-02.jpg", "captionEs": "Manos cosiendo a máquina", "captionEn": "Hands sewing at the machine" },
+    { "src": "/gallery/behind-the-seams/photo-03.jpg", "captionEs": "Retazos de tela sobre la mesa de corte", "captionEn": "Fabric scraps on the cutting table" },
+    { "src": "/gallery/behind-the-seams/photo-04.jpg", "captionEs": "Hilo enrollado y agujas en reposo", "captionEn": "Wound thread and resting needles" },
+    { "src": "/gallery/behind-the-seams/photo-05.jpg", "captionEs": "Patrón trazado sobre papel kraft", "captionEn": "Pattern traced on kraft paper" },
+    { "src": "/gallery/behind-the-seams/photo-06.jpg", "captionEs": "Prenda a medio construir en el maniquí", "captionEn": "Half-built garment on the dress form" },
+    { "src": "/gallery/behind-the-seams/photo-07.jpg", "captionEs": "Detalle de costura a mano, punto por punto", "captionEn": "Detail of hand-stitching, stitch by stitch" },
+    { "src": "/gallery/behind-the-seams/photo-08.jpg", "captionEs": "Tijeras, cinta métrica y el ritmo del oficio", "captionEn": "Scissors, measuring tape, and the rhythm of the craft" },
+    { "src": "/gallery/behind-the-seams/photo-09.jpg", "captionEs": "La luz de la tarde sobre el estudio en orden", "captionEn": "Afternoon light over the tidy studio" },
+    { "src": "/gallery/behind-the-seams/photo-10.jpg", "captionEs": "El final del día: prendas colgadas, lista la siguiente etapa", "captionEn": "End of day: garments hung, next stage ready" }
+  ],
+  "credits": [
+    { "labelEs": "Diseño de intervención", "labelEn": "Design & intervention", "value": "Inés María Boggione" },
+    { "labelEs": "Fotografía",              "labelEn": "Photography",            "value": "Inés María Boggione" },
+    { "labelEs": "Período",                 "labelEn": "Period",                 "value": "2023–2026" }
+  ]
+}

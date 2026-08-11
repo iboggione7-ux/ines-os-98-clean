@@ -1,0 +1,19 @@
+[
+  { "src": "/cats/sitting-01-luna.jpg",                   "caption": "Luna" },
+  { "src": "/cats/sitting-02-kim.jpg",                    "caption": "Kim" },
+  { "src": "/cats/sitting-03-chirola.jpg",                "caption": "Chirola" },
+  { "src": "/cats/sitting-04-galli.jpg",                  "caption": "Galli" },
+  { "src": "/cats/sitting-05-pipi.jpg",                   "caption": "Pipi" },
+  { "src": "/cats/sitting-06-barzola.jpg",                "caption": "Barzola" },
+  { "src": "/cats/sitting-07-negra.jpg",                  "caption": "Negra" },
+  { "src": "/cats/sitting-08-miguel.jpg",                 "caption": "Miguel" },
+  { "src": "/cats/sitting-09-eleonor.jpg",                "caption": "Eleonor" },
+  { "src": "/cats/sitting-10-barzola-y-chirola.jpg",      "caption": "Barzola y Chirola" },
+  { "src": "/cats/sitting-11-morgan.jpg",                 "caption": "Morgan" },
+  { "src": "/cats/sitting-12-blanquita.jpg",              "caption": "Blanquita" },
+  { "src": "/cats/sitting-13-cala.jpg",                   "caption": "Cala" },
+  { "src": "/cats/sitting-14-molly.jpg",                  "caption": "Molly" },
+  { "src": "/cats/sitting-15-salsa.jpg",                  "caption": "Salsa" },
+  { "src": "/cats/sitting-16-peter-parker.jpg",           "caption": "Peter Parker" },
+  { "src": "/cats/sitting-17-pandemia-y-coco.jpg",        "caption": "Pandemia y Coco" }
+]

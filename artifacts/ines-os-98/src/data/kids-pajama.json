@@ -1,0 +1,21 @@
+{
+  "id": "kids-pajama",
+  "emoji": "🧜‍♀️",
+  "year": 2022,
+  "nameEs": "Pijamas Infantiles",
+  "nameEn": "Kids Pajama Collection",
+  "typeEs": "Diseño de Indumentaria · Proyecto universitario",
+  "typeEn": "Fashion Design · University project",
+  "descEs": "Colección de pijamas infantiles desarrollada en 2022 como proyecto universitario. Inspirada en La Sirenita, el proyecto exploró la sustentabilidad, el uso de materiales reciclados y la conciencia ambiental a través del diseño. El resultado final consiste en el proceso de diseño completo y las ilustraciones de moda finales.",
+  "descEn": "Children's sleepwear collection developed in 2022 as a university project. Inspired by The Little Mermaid, the project explored sustainability, recycled materials, and environmental awareness through design. The final outcome consists of the completed design process and final fashion illustrations.",
+  "heroImage": "/collections/kids-pajama/cover.png",
+  "heroPosition": "center center",
+  "gallery": [
+    { "src": "/collections/kids-pajama/garments/final-looks-01.png", "captionEs": "Ilustraciones finales", "captionEn": "Final illustrations" }
+  ],
+  "credits": [
+    { "labelEs": "Diseño", "labelEn": "Design", "value": "Inés María Boggione" },
+    { "labelEs": "Año",    "labelEn": "Year",   "value": "2022" },
+    { "labelEs": "Tipo",   "labelEn": "Type",   "useProjectType": true }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "trabajo-tango",
+  "emoji": "🌹",
+  "year": 2024,
+  "nameEs": "Trabajo Tango",
+  "nameEn": "Trabajo Tango",
+  "typeEs": "Fotografía editorial · Proyecto universitario",
+  "typeEn": "Editorial Photography · University project",
+  "descEs": "Intervención textil sobre indumentaria urbana: una camisa de algodón blanca intervenida con tejido de punto en azul/violeta y pantalón marrón con apliques bordados en forma de corazón. Fotografiado en las instalaciones de la UPC.",
+  "descEn": "Textile intervention on urban clothing: a white cotton shirt embellished with blue/violet knitwear and brown trousers with embroidered heart appliqués. Shot on location at UPC.",
+  "heroImage": "/editorial/trabajo-tango/tango-04.jpg",
+  "heroPosition": "center 20%",
+  "gallery": [
+    { "src": "/editorial/trabajo-tango/tango-01.jpg", "captionEs": "Vista frontal — camisa intervenida", "captionEn": "Front view — embellished shirt" },
+    { "src": "/editorial/trabajo-tango/tango-02.jpg", "captionEs": "Detalle apliques bordados", "captionEn": "Embroidered appliqué detail" },
+    { "src": "/editorial/trabajo-tango/tango-03.jpg", "captionEs": "Vista tres cuartos", "captionEn": "Three-quarter view" },
+    { "src": "/editorial/trabajo-tango/tango-04.jpg", "captionEs": "Pose dinámica — brazos en alto", "captionEn": "Dynamic pose — arms raised" },
+    { "src": "/editorial/trabajo-tango/tango-05.jpg", "captionEs": "Silueta completa — fondo blanco", "captionEn": "Full silhouette — white background" },
+    { "src": "/editorial/trabajo-tango/tango-06.jpg", "captionEs": "Detalle prenda · look completo", "captionEn": "Garment detail · full look" }
+  ],
+  "credits": [
+    { "labelEs": "Diseño de intervención", "labelEn": "Design & intervention", "value": "Inés María Boggione" },
+    { "labelEs": "Fotografía",              "labelEn": "Photography",            "value": "Estudiantes UPC" },
+    { "labelEs": "Modelo",                  "labelEn": "Model",                  "value": "Facundo Cerón" },
+    { "labelEs": "Año",                     "labelEn": "Year",                   "value": "2024" },
+    { "labelEs": "Tipo",                    "labelEn": "Type",                   "useProjectType": true }
+  ]
+}

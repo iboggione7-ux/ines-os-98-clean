@@ -1,0 +1,165 @@
+I love the direction of the portfolio. Let’s take it one step further.
+
+I want every page opened from Things I Love to feel like its own little interactive world, while keeping the Windows 98 / Internet Explorer aesthetic.
+
+Please keep everything fully bilingual (English + Spanish) exactly like the rest of the project.
+
+General idea
+
+When the user clicks one of the categories:
+
+* Fashion
+* Cats
+* Art
+* Music
+* Travel
+* Technology
+* Sustainability
+
+a new Internet Explorer style page should open.
+
+Each page should have its own subtle animations and personality, but everything must remain lightweight, elegant and nostalgic. Think Geocities, old personal websites and Windows 98, not modern websites.
+
+Avoid overwhelming animations. Small details are much better.
+
+⸻
+
+Fashion
+
+Create a moodboard/gallery feeling.
+
+Ideas:
+
+* slightly floating polaroids
+* magazine cutouts
+* fabric swatches
+* tiny sparkle animations
+* outfit photos
+* couture inspiration
+* runway references
+* stores and museums visited during my Italy trip
+* fashion details that inspire me
+
+⸻
+
+Cats
+
+Turn it into a cute Cat Sitting page.
+
+Ideas:
+
+* little paw prints walking across the page occasionally
+* small cats peeking from corners
+* photos of cats I’ve cared for
+* information about Cat Sitting
+* Patrulla Felina
+* playful interactions without becoming distracting
+
+⸻
+
+Art
+
+Gallery feeling.
+
+Ideas:
+
+* framed artwork
+* photography
+* architecture
+* sculptures
+* creative inspiration
+* subtle floating stickers or decorative elements
+
+⸻
+
+Music
+
+Make it feel like an old music fan page.
+
+Ideas:
+
+* spinning CDs
+* cassette tapes
+* animated equalizer
+* favorite albums
+* favorite artists
+* playlist recommendations
+* nostalgic media player feeling
+
+⸻
+
+Travel
+
+Make it feel like a travel diary.
+
+Ideas:
+
+* passport stamps
+* postcards
+* polaroids
+* maps
+* train tickets
+* little airplanes slowly moving
+* photos from Italy and other trips
+
+⸻
+
+Technology
+
+Instead of feeling “technical”, make it feel like a creative digital lab.
+
+Ideas:
+
+* folders
+* floppy disks
+* tiny blinking LEDs
+* 3D printing
+* AI
+* NFC/RFID
+* digital experiments
+* software I use
+* interactive desktop feeling
+
+⸻
+
+Sustainability
+
+This page should feel like a digital laboratory.
+
+Ideas:
+
+* biomaterials
+* recipes
+* experiments
+* process photos
+* recycled materials
+* biodegradable projects
+* laboratory notes
+* microscope or leaf decorative animations
+* subtle bubbles or organic movement
+
+⸻
+
+About Me improvements
+
+I also want the About Me page to feel even more personal.
+
+Please add decorative elements such as:
+
+* vintage stickers
+* taped photos
+* handwritten notes
+* little stars
+* flowers
+* hearts
+* washi tape
+* paper clips
+* scrapbook elements
+
+These decorations should feel like they are attached to the webpage itself.
+
+Some stickers could have tiny hover animations or very subtle movement to make the page feel alive.
+
+Everything should stay elegant, cohesive and nostalgic, never chaotic.
+
+The goal is for visitors to feel like they are exploring my personal computer and discovering different parts of my personality through each page. Each page should have its own identity while still belonging to the same Windows 98 universe.

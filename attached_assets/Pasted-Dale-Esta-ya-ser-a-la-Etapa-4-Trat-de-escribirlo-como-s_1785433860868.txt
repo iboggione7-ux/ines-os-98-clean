@@ -1,0 +1,231 @@
+Dale. 💜 Esta ya sería la Etapa 4. Traté de escribirlo como si fuera el director creativo del proyecto, para que no improvise y entienda que ya hay una base hecha y que ahora solo queremos refinarla.
+
+⸻
+
+PROMPT
+
+We now have a solid foundation for the portfolio. Do not rebuild the project. Do not simplify it. Do not replace existing functionality. Refine and expand what already exists.
+
+This portfolio should feel like a real customized Windows 98 desktop created by a fashion designer, not a modern reinterpretation.
+
+VISUAL STYLE
+
+Update the visual identity using a softer palette.
+
+Use:
+
+* pastel pinks
+* fuchsia
+* lilac
+* lavender
+* white
+* very light blue
+
+Avoid:
+
+* dark gray
+* saturated red
+* generic Windows blue
+* dull colors
+
+The interface should feel dreamy, nostalgic, feminine and playful while still looking like a believable Windows 98 customization.
+
+Replace the wallpaper with the classic Windows hill wallpaper (“Bliss”) or a very similar nostalgic wallpaper.
+
+Replace the current typography with fonts much closer to the original Windows 95/98 system fonts throughout the interface.
+
+⸻
+
+WINDOWS EXPERIENCE
+
+I want this to feel like an actual operating system.
+
+Every menu must work.
+
+Top menu:
+
+File
+
+Edit
+
+View
+
+Help
+
+Every option should open a small Windows-style dialog.
+
+Examples:
+
+Help opens:
+“Need help?”
+
+Contact Inés
+
+iboggione7@gmail.com
+
+⸻
+
+The Start Menu should also become more interactive.
+
+I want the taskbar to contain more items, like a real desktop.
+
+Examples:
+
+Media Player
+
+Messenger
+
+Language
+
+Running windows
+
+Clock
+
+Volume
+
+Music status
+
+The Media Player should simply be called:
+
+Media Player
+
+(not “Inés Media Player”)
+
+⸻
+
+LANGUAGE
+
+Add a permanent language switch.
+
+🇬🇧 English
+
+🇪🇸 Español
+
+Switching languages should translate the interface without reloading the entire application.
+
+⸻
+
+CURSOR
+
+Replace the default cursor with a pixel-art pink cursor similar to the references I attached.
+
+⸻
+
+SOUNDS
+
+Add authentic Windows interaction sounds.
+
+Examples:
+
+opening folders
+
+closing windows
+
+minimize
+
+maximize
+
+error
+
+menu clicks
+
+button clicks
+
+startup
+
+shutdown
+
+They should feel nostalgic without being annoying.
+
+⸻
+
+DESKTOP ICONS
+
+Replace every desktop icon with unique pixel-art icons matching the pink/lilac aesthetic.
+
+Each icon should have its own identity.
+
+Examples:
+
+About Me → person icon
+
+Collections → folder
+
+Material Lab → laboratory / flask
+
+Moodboards → moodboard board
+
+CV → document
+
+Contact → Messenger / phone
+
+Recycle Bin → trash
+
+Music → CD
+
+⸻
+
+RECYCLE BIN
+
+The Recycle Bin should contain discarded sketches and fashion ideas.
+
+When opened, instead of deleted files, show messages like:
+
+“This idea wasn’t deleted.”
+
+“It simply wasn’t ready yet.”
+
+“This sketch may return in a future collection.”
+
+⸻
+
+MESSENGER
+
+Add the classic MSN Messenger icon (the two people icon) recolored in pink/lilac.
+
+Clicking it should open a small messenger window.
+
+Inside there should be one contact:
+
+Inés
+
+Clicking the conversation should open contact information with:
+
+Email:
+iboggione7@gmail.com
+
+instead of an actual chat.
+
+⸻
+
+WINDOWS
+
+Every window should support:
+
+dragging
+
+minimize
+
+maximize
+
+close
+
+proper taskbar behavior
+
+multiple windows opened simultaneously
+
+⸻
+
+KEEP EVERYTHING
+
+Do not remove any existing functionality.
+
+Do not simplify the interface.
+
+Continue expanding the project while preserving the current structure.
+
+Think like you are building an actual personalized Windows 98 operating system dedicated to my fashion design portfolio.
+
+⸻
+
+💜 Yo haría una sola modificación más adelante: cuando esta parte esté impecable, dejamos de tocar la interfaz y pasamos únicamente a cargar contenido (About Me, proyectos, Material Lab, Moodboards, CV, etc.). Si no, es fácil caer en una espiral de agregar detalles infinitos. Con la interfaz terminada, todo el esfuerzo pasa a mostrar tu trabajo, que es lo que finalmente van a ver quienes entren a tu portfolio.

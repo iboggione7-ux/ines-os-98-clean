@@ -1,0 +1,94 @@
+Fix Messenger email delivery — use the existing Contact email system
+
+The Messenger interface is still only visual. Messages typed into the chat are not reaching my inbox.
+
+Please make these exact changes:
+
+1. Messenger Send button must send a real email
+
+Do not use mailto: for the Messenger Send button.
+
+Reuse the same Resend API and backend email endpoint already working on the Contact page.
+
+Before the visitor can send a message, Messenger must ask for:
+
+* Name
+* Email address
+* Message
+
+When the visitor clicks Send / Enviar, send a real email to:
+
+iboggione7@gmail.com
+
+Email format:
+
+Subject:
+New INÉS OS 98 Messenger message — [visitor name]
+
+Body:
+
+Name: [visitor name]
+Email: [visitor email]
+Message:
+[exact message typed in Messenger]
+
+Set the visitor’s email address as reply-to, so when I press Reply in Gmail, my response goes directly to that visitor.
+
+After a successful delivery:
+
+* Show a Windows 98 confirmation dialog.
+* Clear the fields.
+* In English: Message sent successfully.
+* In Spanish: Mensaje enviado correctamente.
+
+If sending fails, show an error dialog and keep the typed message.
+
+2. Clicking my visible email
+
+The visible email address iboggione7@gmail.com should be a real clickable link:
+
+<a href="mailto:iboggione7@gmail.com?subject=Message%20from%20INÉS%20OS%2098">
+
+Clicking it should open the visitor’s configured email application with my address and subject already filled in.
+
+Do not treat this as the Messenger Send function. It is only a separate email shortcut.
+
+3. Complete Messenger translation
+
+The language selector must translate every Messenger text, not only the title.
+
+English → Spanish:
+
+* Messenger → Mensajería
+* Contacts → Contactos
+* Online → En línea
+* Available → Disponible
+* Fashion Designer → Diseñadora de moda
+* Inés Boggione is online. → Inés Boggione está en línea.
+* Type a message… → Escribí un mensaje…
+* Send → Enviar
+* Name → Nombre
+* Email → Correo electrónico
+* Back to Contacts → Volver a Contactos
+
+Chat greeting:
+
+English:
+Hey! I’m currently heads-down designing. Send me a message below and I’ll write you back. 💌
+
+Spanish:
+¡Hola! Ahora mismo estoy concentrada diseñando. Escribime un mensaje abajo y te responderé. 💌
+
+Please inspect all Messenger components and translation keys. Do not leave any hardcoded English text.
+
+Important
+
+Test the complete flow with a sample visitor:
+
+* Name: Pepito
+* Email: pepito@example.com
+* Message: Hi
+
+Confirm that the message is actually delivered to iboggione7@gmail.com through the existing Resend integration and that Reply-To is pepito@example.com.
+
+Do not report this as finished until the real email delivery has been tested successfully.

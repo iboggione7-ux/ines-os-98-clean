@@ -1,0 +1,368 @@
+Quiero crear una web completamente personalizada que funcione como mi portfolio profesional de Diseño de Indumentaria.
+
+El proyecto debe llamarse:
+
+INÉS OS 98
+
+La idea es que el usuario sienta que está entrando a mi computadora personal, inspirada en Windows 95 / Windows 98, pero reinterpretada con una estética femenina, delicada y editorial.
+
+NO quiero una copia exacta de Windows.
+
+Quiero que se inspire en él, pero que tenga identidad propia.
+
+Debe sentirse nostálgico, elegante, creativo y profesional.
+
+La experiencia tiene que sorprender, pero nunca dificultar la navegación.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+ESTILO GENERAL
+
+Inspirarse en:
+
+• Windows 95
+• Windows 98
+• Computadoras de finales de los 90
+• Revistas editoriales de moda
+• Portfolios de diseño contemporáneo
+
+NO inspirarse en:
+
+• Cyberpunk
+• Vaporwave
+• Gamer
+• Futurista
+• Barbie
+• Infantil
+• Kawaii
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+PALETA
+
+No utilizar el gris clásico de Windows.
+
+Quiero una versión personalizada.
+
+Colores principales:
+
+• Rosa bebé muy claro
+• Rosa pastel
+• Blanco
+• Crema muy claro
+• Gris muy suave
+• Texto negro
+
+Los botones deben conservar el efecto clásico de relieve de Windows.
+
+Las barras superiores de las ventanas deben ser rosa pastel.
+
+La barra inferior también debe ser rosa.
+
+Todo debe verse limpio y elegante.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+PANTALLA DE CARGA
+
+Al ingresar debe aparecer una pantalla muy breve.
+
+Texto:
+
+INÉS OS 98
+
+Loading Portfolio...
+
+Luego ingresar automáticamente al escritorio.
+
+Agregar una pequeña animación de carga.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+ESCRITORIO
+
+Quiero un escritorio inspirado en Windows.
+
+Debe verse ordenado.
+
+No lleno de íconos.
+
+Debe haber bastante espacio.
+
+Quiero estos íconos:
+
+📁 About Me
+
+📁 Collections
+
+📁 Garments
+
+📁 Material Lab
+
+📁 Editorial
+
+📁 Sketchbook
+
+📁 Moodboards
+
+📄 CV.pdf
+
+📞 Contact
+
+🗑 Recycle Bin
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+FONDO
+
+Quiero un fondo muy limpio.
+
+Puede ser rosa muy claro.
+
+O una textura muy sutil.
+
+No quiero fondos recargados.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+BARRA INFERIOR
+
+Quiero una barra como Windows.
+
+Con:
+
+• Botón Start
+• Ventanas abiertas
+• Reproductor de música
+• Volumen
+• Hora
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+MENÚ START
+
+Debe abrir un menú clásico.
+
+Con:
+
+About Me
+
+Projects
+
+CV
+
+Music
+
+Contact
+
+Shut Down
+
+Si el usuario toca Shut Down debe aparecer un cuadro de diálogo que diga:
+
+"Are you sure you want to close Inés OS 98?"
+
+Botones:
+
+Yes
+
+Not yet
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+VENTANAS
+
+Cada carpeta debe abrir una ventana.
+
+Las ventanas deben poder:
+
+• abrirse
+• cerrarse
+• minimizarse
+• maximizarse
+• arrastrarse (desktop)
+
+En celular deben abrirse casi a pantalla completa.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+INTERIOR DE LOS PROYECTOS
+
+MUY IMPORTANTE.
+
+La interfaz debe ser retro.
+
+Pero el contenido NO.
+
+Cuando el usuario abre un proyecto quiero que el interior se transforme en una revista editorial.
+
+Muchísimo blanco.
+
+Fotografías grandes.
+
+Mucho aire.
+
+Tipografía elegante.
+
+Diseño minimalista.
+
+No usar tipografías pixeladas dentro de los proyectos.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+MÚSICA
+
+Agregar un ícono de música en la barra inferior.
+
+Al hacer clic debe abrirse una ventana llamada:
+
+Inés Media Player
+
+Inspirada en un reproductor antiguo.
+
+Debe incluir:
+
+• portada
+• canción
+• artista
+• play
+• pausa
+• anterior
+• siguiente
+• barra de progreso
+• volumen
+• playlist
+
+NO reproducir automáticamente.
+
+La música debe comenzar únicamente cuando el usuario presiona Play.
+
+Crear placeholders llamados:
+
+song-01.mp3
+
+song-02.mp3
+
+song-03.mp3
+
+La música debe seguir sonando aunque el usuario cambie de ventana.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+MY PICTURES
+
+Quiero una pequeña ventana en el escritorio llamada:
+
+My Pictures
+
+Debe mostrar automáticamente fotografías mías.
+
+Cambiar cada 5 segundos.
+
+Agregar:
+
+• flecha anterior
+• flecha siguiente
+• indicadores
+• transición suave
+• opción de ampliar
+
+Usar placeholders:
+
+ines-01.jpg
+
+ines-02.jpg
+
+ines-03.jpg
+
+ines-04.jpg
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+MICROINTERACCIONES
+
+Quiero pequeños detalles divertidos.
+
+Por ejemplo:
+
+La Papelera puede contener:
+
+• bocetos descartados
+• pruebas fallidas
+• ideas viejas
+
+Sketchbook debe parecer un cuaderno de diseño.
+
+Moodboards debe mostrar tableros de inspiración.
+
+No exagerar estos efectos.
+
+Debe seguir siendo profesional.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+ANIMACIONES
+
+Las animaciones deben ser muy suaves.
+
+Las ventanas deben abrirse con una transición corta.
+
+Los botones deben responder al mouse.
+
+No quiero elementos moviéndose constantemente.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+RESPONSIVE
+
+Debe funcionar perfectamente en:
+
+Desktop
+
+Tablet
+
+Mobile
+
+En celular las ventanas deben abrirse prácticamente a pantalla completa.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+TECNOLOGÍA
+
+Utilizar tecnologías modernas.
+
+Quiero un código limpio.
+
+Modular.
+
+Escalable.
+
+Fácil de editar.
+
+Fácil de agregar nuevos proyectos.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+PRIMERA VERSIÓN
+
+NO desarrollar todavía mis proyectos.
+
+Crear únicamente:
+
+• pantalla de carga
+• escritorio
+• barra inferior
+• menú Start
+• sistema de ventanas
+• reproductor de música
+• carrusel de fotografías
+• navegación
+
+Usar contenido de ejemplo para todo lo demás.
+
+Quiero primero construir una base sólida y luego iremos reemplazando cada sección con mi contenido real.
+
+Priorizar una experiencia visual premium.
+
+La navegación debe sentirse extremadamente fluida y rápida.
+
+Antes de generar el diseño, pensar como un diseñador UX/UI senior y crear una experiencia memorable para recruiters de moda y diseño.

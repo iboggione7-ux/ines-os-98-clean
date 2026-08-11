@@ -1,0 +1,99 @@
+I’d like to redesign the Material Lab page. The current version feels too much like a scientific article with large blocks of text. I want it to feel like a personal laboratory notebook: visual, experimental and inspiring.
+
+Keep the current visual style (Windows 98 browser, paper textures, soft colors, notebook aesthetic, sidebar, etc.) but simplify the content.
+
+Structure
+
+1. Introduction (keep)
+
+Keep the “Design Philosophy” section, but shorten the text slightly.
+
+The idea is to explain that I explore sustainable materials because I believe fashion should question where materials come from, how they’re made and what happens when they reach the end of their life.
+
+Mention plant-based materials, low-impact processes, experimentation and alternatives to petroleum-based plastics and animal leather.
+
+⸻
+
+2. Materials Explored (new)
+
+Replace the long text sections with a gallery of material cards.
+
+Each card should have:
+
+* a photo placeholder (I’ll replace it later)
+* the material name
+* a short 2–3 line description
+
+Materials:
+
+* Kombucha Leather
+* Agar Agar Bioplastic
+* Biohilos (Alginate Filaments)
+* Biogemas (currently in research)
+* Natural Pigments
+* PLA / 3D Printing
+
+No long essays.
+
+Keep everything concise and visual.
+
+⸻
+
+3. My Favourite Recipe
+
+Instead of showing many recipes, keep only one.
+
+Title:
+
+“My Favourite Recipe”
+
+Use the Biohilos recipe inside a notebook-style card.
+
+⸻
+
+4. Laboratory Notes
+
+Keep the notebook/card style from the current “Field Notes”.
+
+This is one of my favourite sections.
+
+Use short observations such as:
+
+* Pigments behave differently depending on humidity.
+* Every material teaches something, even when it fails.
+* Texture is often more interesting than perfection.
+* Documentation is part of the design process.
+
+⸻
+
+5. Gallery
+
+Instead of empty placeholders, create a clean photo gallery with 6–8 image frames.
+
+Use elegant placeholders saying:
+
+“Sample photo”
+
+I’ll replace the images later.
+
+⸻
+
+Remove
+
+Remove:
+
+* Research Progress bars
+* Current Research section
+* Future Experiments section
+* Multiple recipe cards
+* Large paragraphs of text
+
+The page should feel lighter, more visual and easier to explore.
+
+The goal is for visitors to discover my work naturally instead of reading a long article.
+
+Keep the page around the same length as it is now, but replace text with images, cards and breathing space.
+
+The overall feeling should be:
+
+creative laboratory + fashion designer + material experimentation + personal research notebook, not an academic paper.

@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ines-os-98/editorial.schema.json",
+  "title": "EditorialData",
+  "description": "Schema for project editorial data files in src/data/",
+  "type": "object",
+  "required": ["id", "emoji", "year", "nameEs", "nameEn", "typeEs", "typeEn", "descEs", "descEn", "heroImage", "gallery", "credits"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique project slug (kebab-case)"
+    },
+    "emoji": {
+      "type": "string",
+      "minLength": 1
+    },
+    "year": {
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "minLength": 1 }
+      ],
+      "description": "Year shown in Spanish UI (number or range string)"
+    },
+    "yearEn": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Override for English year display (optional)"
+    },
+    "nameEs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nameEn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "typeEs": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project type label in Spanish (also used by credits with useProjectType: true)"
+    },
+    "typeEn": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project type label in English (also used by credits with useProjectType: true)"
+    },
+    "descEs": {
+      "type": "string"
+    },
+    "descEn": {
+      "type": "string"
+    },
+    "heroImage": {
+      "type": "string",
+      "description": "Path to the hero image (starts with /), or empty string for placeholder projects"
+    },
+    "heroPosition": {
+      "type": "string",
+      "minLength": 1,
+      "description": "CSS background-position value for the hero image (optional)"
+    },
+    "gallery": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["src", "captionEs", "captionEn"],
+        "additionalProperties": false,
+        "properties": {
+          "src":       { "type": "string", "minLength": 1 },
+          "captionEs": { "type": "string", "minLength": 1 },
+          "captionEn": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "credits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/Credit"
+      }
+    }
+  },
+  "definitions": {
+    "Credit": {
+      "title": "Credit",
+      "type": "object",
+      "required": ["labelEs", "labelEn"],
+      "additionalProperties": false,
+      "properties": {
+        "labelEs": { "type": "string", "minLength": 1 },
+        "labelEn": { "type": "string", "minLength": 1 },
+        "value":   { "type": "string" },
+        "valueEs": {
+          "type": "string",
+          "description": "Must NOT be present when useProjectType is true"
+        },
+        "valueEn": {
+          "type": "string",
+          "description": "Must NOT be present when useProjectType is true"
+        },
+        "useProjectType": {
+          "type": "boolean",
+          "description": "When true, the displayed value is derived from typeEs/typeEn. valueEs and valueEn must be absent."
+        }
+      },
+      "if": {
+        "properties": { "useProjectType": { "const": true } },
+        "required": ["useProjectType"]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            { "required": ["valueEs"] },
+            { "required": ["valueEn"] }
+          ]
+        },
+        "errorMessage": "Credit with useProjectType: true must not have valueEs or valueEn (stale overrides)"
+      }
+    }
+  }
+}

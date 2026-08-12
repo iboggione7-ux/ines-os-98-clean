@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
+    "dev": "pnpm --filter @workspace/ines-os-98 dev",
     "validate": "pnpm --filter @workspace/ines-os-98 validate",
     "test": "pnpm --filter @workspace/ines-os-98 test",
     "build": "pnpm run typecheck && pnpm run validate && pnpm -r --if-present run build",
